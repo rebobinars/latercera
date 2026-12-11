@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Awards 2026: anuncios y ganadores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  @property --sky-top { syntax: '<color>'; inherits: true; initial-value: #07070f; }
+  @property --sky-mid { syntax: '<color>'; inherits: true; initial-value: #110e22; }
+  @property --sky-low { syntax: '<color>'; inherits: true; initial-value: #1c1733; }
+
+  :root {
+    --water: #100b26;
+    --water-deep: #0a0719;
+    --ivory: #fff4e8;
+    --muted: rgba(255, 244, 232, .70);
+    --faint: rgba(255, 244, 232, .42);
+    --horizon: 158px;
+    --glow: .2;
+    --c-revelacion: #8fd3ff;
+    --c-remake: #ff9ad5;
+    --c-trailer: #c9b6ff;
+    --c-premios: #f5b748;
+    --c-goty: #ffe9a8;
+    --cat: var(--c-revelacion);
+    --ff: "Archivo", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--water-deep); }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff); color: var(--ivory);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .player {
+    position: relative;
+    width: 350px; height: 450px;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--water) 0%, var(--water-deep) 100%);
+    isolation: isolate;
+  }
+
+  /* Cielo: de sala a oscuras a escenario encendido a medida que avanza */
+  .sky {
+    position: absolute; inset: 0 0 auto 0; height: var(--horizon);
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 58%, var(--sky-low) 100%);
+    transition: --sky-top .7s ease, --sky-mid .7s ease, --sky-low .7s ease;
+    z-index: -3;
+  }
+  .water {
+    position: absolute; inset: var(--horizon) 0 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--sky-low) 38%, var(--water)) 0px, var(--water) 22px, var(--water-deep) 100%);
+    transition: --sky-low .7s ease;
+    z-index: -1;
+  }
+  .water::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: color-mix(in srgb, var(--sky-low) 80%, white); opacity: .7;
+  }
+
+  /* Trofeo de píxeles que se arma con cada tarjeta */
+  .halo {
+    position: absolute; right: -4px; top: calc(var(--horizon) - 128px);
+    width: 132px; height: 150px; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 58%, rgba(255, 196, 96, .55) 0%, rgba(255, 150, 70, .18) 45%, rgba(255, 150, 70, 0) 70%);
+    opacity: var(--glow);
+    transition: opacity .7s ease;
+    z-index: -2; pointer-events: none;
+  }
+  .trophy {
+    position: absolute; right: 24px; top: calc(var(--horizon) - 95px);
+    width: 75px; height: 95px;
+    pointer-events: none;
+    transition: filter .8s ease;
+  }
+  .trophy svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .trophy rect { transition: fill .35s ease; }
+  .trophy.done { filter: drop-shadow(0 0 6px rgba(255, 214, 120, .75)) drop-shadow(0 0 16px rgba(255, 170, 80, .45)); }
+  .spark {
+    position: absolute; width: 11px; height: 11px; opacity: 0; transform: scale(.4);
+    background: radial-gradient(circle, #fff 0 18%, transparent 20%),
+                linear-gradient(0deg, transparent 44%, #fff6d6 44% 56%, transparent 56%),
+                linear-gradient(90deg, transparent 44%, #fff6d6 44% 56%, transparent 56%);
+    pointer-events: none;
+  }
+  .trophy.done ~ .spark { animation: twinkle 1.8s ease-in-out infinite; }
+  .s1 { right: 92px; top: 70px; animation-delay: 0s !important; }
+  .s2 { right: 14px; top: 82px; animation-delay: .5s !important; }
+  .s3 { right: 84px; top: 118px; animation-delay: 1s !important; }
+  .s4 { right: 20px; top: 56px; animation-delay: 1.3s !important; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); }
+    45% { opacity: 1; transform: scale(1) rotate(45deg); }
+  }
+
+  header {
+    position: absolute; top: 0; left: 0; right: 0;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding: 14px 16px 0;
+  }
+  h1 {
+    font-weight: 800; font-stretch: 78%;
+    font-size: 21px; line-height: 1.08; letter-spacing: -.005em;
+    max-width: 220px;
+    text-wrap: balance;
+  }
+  .btn {
+    font: inherit; color: inherit; cursor: pointer;
+    background: rgba(10, 7, 25, .38);
+    border: 1px solid rgba(255, 244, 232, .28);
+    border-radius: 999px;
+    transition: background .2s, border-color .2s;
+  }
+  .btn:hover { background: rgba(10, 7, 25, .6); border-color: rgba(255, 244, 232, .5); }
+  .btn:focus-visible, .track:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+  .index-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px 6px 9px; font-size: 12.5px; font-weight: 600;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .index-btn svg { width: 13px; height: 13px; }
+
+  .year {
+    position: absolute; left: 12px; top: calc(var(--horizon) - 62px);
+    font-weight: 900; font-stretch: 62%;
+    font-size: 82px; line-height: 1; letter-spacing: -.02em;
+    color: var(--ivory);
+    text-shadow: 0 2px 18px rgba(10, 7, 25, .35);
+    pointer-events: none;
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+  }
+  .year small { font-size: .42em; font-weight: 800; letter-spacing: 0; color: var(--muted); margin-left: 2px; }
+
+  .card {
+    position: absolute; left: 0; right: 0; top: 184px; bottom: 66px;
+    padding: 0 16px;
+    display: flex; flex-direction: column;
+    touch-action: pan-y;
+    user-select: none; -webkit-user-select: none;
+  }
+  .meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--muted); margin-bottom: 7px;
+  }
+  .when { text-align: right; white-space: nowrap; }
+  .cat { display: inline-flex; align-items: center; gap: 6px; color: var(--cat); font-weight: 650; white-space: nowrap; }
+  .cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cat); }
+  .title {
+    font-weight: 800; font-stretch: 88%;
+    font-size: 18.5px; line-height: 1.15; letter-spacing: -.005em;
+    margin-bottom: 7px;
+    text-wrap: balance;
+  }
+  .body {
+    font-size: 13.2px; line-height: 1.45; color: rgba(255, 244, 232, .9);
+    font-stretch: 92%;
+    overflow-y: auto; flex: 1 1 auto; min-height: 0;
+    scrollbar-width: thin; scrollbar-color: rgba(255,244,232,.3) transparent;
+    padding-right: 2px;
+  }
+  .body .lead { margin-bottom: 6px; }
+  .wl { list-style: none; display: grid; gap: 2px; }
+  .wl li {
+    display: grid; grid-template-columns: 114px 1fr; gap: 10px; align-items: baseline;
+    padding-top: 3px; border-top: 1px solid rgba(255, 244, 232, .09);
+  }
+  .wl li:first-child { border-top: 0; padding-top: 0; }
+  .wl .k { font-size: 11px; line-height: 1.2; color: var(--muted); }
+  .wl .v { font-size: 12.8px; line-height: 1.22; font-weight: 700; font-stretch: 90%; color: var(--ivory); }
+  .foot {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    margin-top: 6px; flex-shrink: 0;
+  }
+  .source { font-size: 11px; color: var(--faint); }
+  .counter { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .nav {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 66px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 10px 6px;
+    border-top: 1px solid rgba(255, 244, 232, .1);
+    background: rgba(10, 7, 25, .55);
+  }
+  .arrow { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; }
+  .arrow svg { width: 15px; height: 15px; }
+  .arrow:disabled { opacity: .3; cursor: default; }
+  .arrow:disabled:hover { background: rgba(10, 7, 25, .38); border-color: rgba(255, 244, 232, .28); }
+  .scrub { flex: 1; position: relative; height: 50px; }
+  .track {
+    position: absolute; left: 0; right: 0; top: 6px; height: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; touch-action: none; border-radius: 4px;
+  }
+  .tick { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .tick i {
+    display: block; width: 3px; height: 13px; border-radius: 2px;
+    background: var(--tc); opacity: .9;
+    transition: height .2s ease, width .2s ease, opacity .2s ease, background .2s;
+  }
+  .tick.future i { opacity: .38; }
+  .tick.on i { width: 5px; height: 26px; opacity: 1; background: var(--ivory); box-shadow: 0 0 0 2px var(--tc); }
+  .years {
+    position: absolute; left: 0; right: 0; top: 36px; height: 12px;
+    font-size: 10px; color: var(--faint);
+  }
+  .years span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .years b { position: absolute; top: -30px; width: 1px; height: 26px; background: rgba(255, 244, 232, .18); }
+
+  .index {
+    position: absolute; left: 0; right: 0; top: 64px; bottom: 0;
+    background: var(--water-deep);
+    border-top: 1px solid rgba(255, 244, 232, .14);
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+    z-index: 5;
+  }
+  .index.open { opacity: 1; visibility: visible; transform: none; transition: opacity .22s ease, transform .22s ease; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 4px 12px;
+    padding: 10px 16px 9px; font-size: 11px; color: var(--muted);
+    border-bottom: 1px solid rgba(255, 244, 232, .1);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lc); }
+  .index ol {
+    list-style: none; overflow-y: auto; flex: 1; padding: 4px 0 10px;
+    scrollbar-width: thin; scrollbar-color: rgba(255,244,232,.3) transparent;
+  }
+  .index .sec {
+    font-size: 11px; color: var(--faint); padding: 9px 16px 3px;
+  }
+  .index li button {
+    width: 100%; text-align: left; font: inherit; color: inherit;
+    background: none; border: 0; cursor: pointer;
+    display: grid; grid-template-columns: 44px 1fr; gap: 0 10px; align-items: baseline;
+    padding: 7px 16px 7px 13px;
+    border-left: 3px solid transparent;
+  }
+  .index li button:hover { background: rgba(255, 244, 232, .06); }
+  .index li button:focus-visible { outline: 2px solid var(--ivory); outline-offset: -2px; }
+  .index li button[aria-current="true"] { border-left-color: var(--ic); background: rgba(255, 244, 232, .07); }
+  .index .iy { font-weight: 800; font-stretch: 70%; font-size: 15px; color: var(--ic); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .index .it { font-size: 13px; line-height: 1.3; }
+  .index .id { display: block; font-size: 11px; color: var(--faint); margin-top: 1px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="player" id="player">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
+  <div class="trophy" id="trophy" aria-hidden="true"></div>
+  <span class="spark s1" aria-hidden="true"></span>
+  <span class="spark s2" aria-hidden="true"></span>
+  <span class="spark s3" aria-hidden="true"></span>
+  <span class="spark s4" aria-hidden="true"></span>
+  <div class="water" aria-hidden="true"></div>
+
+  <header>
+    <h1>The Game Awards 2026: anuncios y ganadores</h1>
+    <button class="btn index-btn" id="indexBtn" aria-expanded="false" aria-controls="index">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>
+      <span id="indexLabel">Índice</span>
+    </button>
+  </header>
+
+  <div class="year" id="year" aria-hidden="true"></div>
+
+  <article class="card" id="card" aria-live="polite">
+    <div class="meta"><span class="cat" id="cat"></span><span class="when" id="when"></span></div>
+    <h2 class="title" id="title"></h2>
+    <div class="body" id="body"></div>
+    <div class="foot"><p class="source" id="source"></p><span class="counter" id="counter"></span></div>
+  </article>
+
+  <nav class="nav" aria-label="Navegar el especial">
+    <button class="btn arrow" id="prev" aria-label="Tarjeta anterior">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+    </button>
+    <div class="scrub">
+      <div class="track" id="track" role="slider" tabindex="0" aria-label="Tarjeta del especial" aria-valuemin="1" aria-valuenow="1"></div>
+      <div class="years" id="years" aria-hidden="true"></div>
+    </div>
+    <button class="btn arrow" id="next" aria-label="Tarjeta siguiente">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+    </button>
+  </nav>
+
+  <section class="index" id="index" aria-label="Índice del especial">
+    <div class="legend" id="legend"></div>
+    <ol id="list"></ol>
+  </section>
+</div>
+
+<script>
+(function () {
+  // ===== CONFIGURACIÓN =====
+  var CATS = {
+    revelacion: "Revelación",
+    remake: "Remake y remaster",
+    trailer: "Nuevo tráiler",
+    premios: "Ganadores",
+    goty: "Juego del año"
+  };
+
+  // Tramos del deslizador: [desde, hasta, etiqueta]
+  var SECTIONS = [[0, 9, "Top 10 anuncios"], [10, 17, "Ganadores"]];
+
+  // Cielo [posición 0-1, [arriba, medio, horizonte]]: de sala a oscuras a escenario encendido.
+  var SKY = [
+    [0.00, ["#07070f", "#110e22", "#1c1733"]],
+    [0.50, ["#0c0a20", "#251744", "#47205a"]],
+    [0.80, ["#120b28", "#43204f", "#8a3550"]],
+    [1.00, ["#1a0f2c", "#5e2a45", "#d98a3a"]]
+  ];
+
+  // y: cifra grande · d: fecha o dato a la derecha · c: categoría · t: título
+  // b: cuerpo (o bajada si hay lista) · w: lista [categoría, ganador] · s: fuente
+  var H = [
+    { y: "#10", d: "Mediados de 2027", c: "remake",
+      t: "The Simpsons: Hit & Run vuelve como remaster",
+      b: "Activision presentó una versión remasterizada del clásico de 2003, que llevó a Springfield la fórmula de mundo abierto de GTA. La desarrolla Beenox y llegará a mediados de 2027 a PS5, Xbox Series X|S, Switch 2 y PC.",
+      s: "Xbox Wire, GameSpot" },
+    { y: "#9", d: "Fines de 2027", c: "trailer",
+      t: "Kingdom Hearts IV llega a Zootopia",
+      b: "Square Enix mostró dos mundos nuevos, inspirados en la atracción Haunted Mansion de Disney y en Zootopia, donde Sora aparece convertido en animal. También se suma Vincent Valentine, de Final Fantasy VII. Llega a fines de 2027.",
+      s: "Square Enix vía Gematsu" },
+    { y: "#8", d: "Sin fecha", c: "revelacion",
+      t: "Crystal Dynamics prepara un juego de Legolas",
+      b: "El estudio de Tomb Raider reveló The Lord of the Rings: Legolas, una aventura de acción en tercera persona que contará los orígenes del príncipe elfo, mucho antes de la Comunidad del Anillo. No anunció fecha ni plataformas.",
+      s: "Crystal Dynamics, Variety" },
+    { y: "#7", d: "2028", c: "revelacion",
+      t: "It Takes Two tendrá secuela en 2028",
+      b: "Josef Fares, fundador de Hazelight, presentó It Takes Another Two, continuación del juego del año de 2021. Esta vez, Cody comparte la aventura cooperativa con su hija Rose, ya adolescente. Lo publicará Electronic Arts.",
+      s: "EA, Variety" },
+    { y: "#6", d: "27 de abril de 2027", c: "revelacion",
+      t: "Injustice 3 llega el 27 de abril de 2027",
+      b: "NetherRealm confirmó la tercera entrega de su saga de peleas de DC, la primera desde 2017. Suma a Static, Beast Boy, Constantine y Plastic Man, y saldrá también en Switch 2. Ed Boon bromeó en el escenario sobre las filtraciones.",
+      s: "Variety" },
+    { y: "#5", d: "Sin fecha", c: "remake",
+      t: "El remake de KOTOR reaparece tras años en pausa",
+      b: "Anunciado en 2021 y congelado al año siguiente, el remake de Star Wars: Knights of the Old Republic volvió en manos de Saber Interactive. Jennifer Hale retoma a Bastila Shan y el protagonista tendrá voz por primera vez.",
+      s: "Saber Interactive, Kotaku" },
+    { y: "#4", d: "Sin fecha", c: "revelacion",
+      t: "Ace Attorney vuelve con su creador al mando",
+      b: "Ace Attorney: Next Chapter, primera entrega inédita de la saga desde 2017, la dirige y escribe su creador, Shu Takumi. Phoenix Wright regresa junto a un misterioso barman con insignia de abogado. Llegará a PS5, Xbox, Switch 2 y PC.",
+      s: "Capcom vía Gematsu" },
+    { y: "#3", d: "2027", c: "revelacion",
+      t: "FromSoftware anuncia un Armored Core cooperativo",
+      b: "Tras Armored Core VI (2023), FromSoftware presentó Prisoner’s Vigil, que suma cooperativo en línea con juego cruzado. El jugador es un preso enviado a una unidad de trabajos forzados en una nación amurallada en guerra civil.",
+      s: "Bandai Namco, Kotaku" },
+    { y: "#2", d: "Remake: inicios de 2028", c: "revelacion",
+      t: "BioShock vuelve por partida doble",
+      b: "Trece años después de Infinite, 2K presentó BioShock: Memento Mori, la cuarta entrega, ambientada en un paisaje helado. Antes llegará un remake del original de 2007, de Certain Affinity y Lightkeeper, previsto para inicios de 2028.",
+      s: "2K vía Variety" },
+    { y: "#1", d: "2028", c: "trailer",
+      t: "Lady Gaga se suma a The Witcher IV",
+      b: "CD Projekt Red estrenó “World on the Brink”, tráiler en que Gaga interpreta a Aurelia Vanderhoff, gobernadora de Cintra con un secreto monstruoso. Matthew Lewis y Travis Fimmel también se suman. Esa noche ganó como el juego más esperado.",
+      s: "CD Projekt Red" },
+
+    { y: "5", d: "5 categorías", c: "premios",
+      t: "Esports y creadores",
+      w: [["Juego de esports", "League of Legends"],
+          ["Atleta de esports", "Yatoro (Team Spirit)"],
+          ["Equipo de esports", "Team Vitality (CS2)"],
+          ["Creador de contenido", "iShowSpeed"],
+          ["Creación de usuarios", "A Dream of Silence: Revamped (mod de Baldur’s Gate 3)"]],
+      s: "The Game Awards, NPR" },
+    { y: "9", d: "4 categorías", c: "premios",
+      t: "Mina the Hollower, mejor indie",
+      b: "Big Walk, de los autores de Untitled Goose Game, ganó dos premios.",
+      w: [["Juego independiente", "Mina the Hollower"],
+          ["Debut independiente", "Orbitals"],
+          ["Games for Impact", "Big Walk"],
+          ["Multijugador", "Big Walk"]],
+      s: "The Game Awards, NPR" },
+    { y: "13", d: "4 categorías", c: "premios",
+      t: "Los mejores por género",
+      b: "The Blood of Dawnwalker, debut del estudio polaco Rebel Wolves, se impuso en rol.",
+      w: [["Acción", "Phantom Blade Zero"],
+          ["Rol", "The Blood of Dawnwalker"],
+          ["Pelea", "Marvel Tōkon: Fighting Souls"],
+          ["Deportes y carreras", "Star Wars: Galactic Racer"]],
+      s: "The Game Awards, NPR" },
+    { y: "17", d: "4 categorías", c: "premios",
+      t: "Pokémon Pokopia, doble ganador",
+      w:[["Familiar", "Pokémon Pokopia"],
+          ["Simulación y estrategia", "Pokémon Pokopia"],
+          ["Móvil", "Where Winds Meet"],
+          ["Realidad virtual", "Little Nightmares VR: Altered Echoes"]],
+      s: "The Game Awards, NPR" },
+    { y: "22", d: "5 categorías", c: "premios",
+      t: "The Witcher ganó por su pasado y su futuro",
+      w: [["Juego en curso", "The Witcher 3: Wild Hunt"],
+          ["Más esperado", "The Witcher IV"],
+          ["Apoyo a la comunidad", "Crimson Desert"],
+          ["Accesibilidad", "Marvel’s Wolverine"],
+          ["Adaptación", "Resident Evil (película)"]],
+      s: "The Game Awards, NPR" },
+    { y: "23", d: "Mejor actuación", c: "premios",
+      t: "Manni L. Perez ganó y habló contra la IA",
+      b: "La actriz que interpreta a Lucia Caminos en GTA VI dejó de lado su discurso escrito para destacar a los más de 5.000 trabajadores de Rockstar. “No solo sistemas, no solo IA, sino personas”, remató.",
+      s: "The Game Awards, GamesRadar" },
+    { y: "30", d: "7 categorías", c: "premios",
+      t: "GTA VI sumó seis premios más",
+      b: "El juego de Rockstar se quedó con dirección, narrativa, banda sonora y música, diseño de audio, acción y aventura, y Players’ Voice, que elige el público. Su única derrota fue en dirección de arte, que ganó The Legend of Zelda: Ocarina of Time.",
+      s: "The Game Awards, NPR" },
+    { y: "31", d: "El premio mayor", c: "goty",
+      t: "GTA VI es el juego del año",
+      b: "A tres semanas de su estreno, GTA VI venció a 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem y Ocarina of Time. Es el primer juego del año de Rockstar en esta gala, y sus ocho premios quedan a uno del récord de Clair Obscur.",
+      s: "The Game Awards, NPR" }
+  ];
+  var TOTAL_AWARDS = 31;
+  // ===== FIN CONFIGURACIÓN =====
+
+  var $ = function (id) { return document.getElementById(id); };
+  var player = $("player"), card = $("card"), track = $("track"), yearEl = $("year");
+  var indexEl = $("index"), indexBtn = $("indexBtn"), trophyEl = $("trophy");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var N = H.length, cur = -1;
+  track.setAttribute("aria-valuemax", N);
+
+  function hex(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function mix(a, b, t) { var A = hex(a), B = hex(b); return "rgb(" + A.map(function (v, i) { return Math.round(v + (B[i] - v) * t); }).join(",") + ")"; }
+  function skyAt(p) {
+    for (var i = 1; i < SKY.length; i++) {
+      if (p <= SKY[i][0]) { var a = SKY[i - 1], b = SKY[i], t = (p - a[0]) / (b[0] - a[0]); return a[1].map(function (c, k) { return mix(c, b[1][k], t); }); }
+    }
+    return SKY[SKY.length - 1][1];
+  }
+  function catColor(c) { return "var(--c-" + c + ")"; }
+  function isAward(h) { return h.c === "premios" || h.c === "goty"; }
+
+  // ----- Trofeo de píxeles (15 x 19) -----
+  // . vacío · F remate · R borde · C copa · * emblema · H asa · S tallo · K nudo · T moldura · B base · P placa
+  var MAP = [
+    ".......F.......",
+    "......FFF......",
+    "..RRRRRRRRRRR..",
+    "HH.CCCCCCCCC.HH",
+    "H..CCCC*CCCC..H",
+    "H..CCC***CCC..H",
+    ".H.CCC*C*CCC.H.",
+    "..HCCCCCCCCCH..",
+    "....CCCCCCC....",
+    ".....CCCCC.....",
+    "......CCC......",
+    "......SSS......",
+    ".....KKKKK.....",
+    "......SSS......",
+    "......SSS......",
+    "....TTTTTTT....",
+    "...BBPPPPPBB...",
+    "...BBPPPPPBB...",
+    "..BBBBBBBBBBB.."
+  ];
+  function pixelColor(ch, x) {
+    switch (ch) {
+      case "F": return "#ffe9a8";
+      case "R": return x < 7 ? "#fff0c0" : "#f3c75a";
+      case "*": return "#fff6d6";
+      case "H": return "#d9a13a";
+      case "C": return x <= 4 ? "#ffe39a" : (x === 5 ? "#f9cf63" : (x >= 10 ? "#c08a2b" : "#eab443"));
+      case "S": return x === 6 ? "#f3c75a" : (x === 8 ? "#b98128" : "#e2ab3e");
+      case "K": return x <= 6 ? "#f3c75a" : (x >= 9 ? "#b98128" : "#e2ab3e");
+      case "T": return x <= 6 ? "#e2ab3e" : "#c08a2b";
+      case "P": return "#d6b56a";
+      case "B": return x <= 4 ? "#4a3757" : "#33253f";
+    }
+    return null;
+  }
+  var GHOST = "rgba(255,244,232,0.07)";
+  var px = [];
+  MAP.forEach(function (row, y) {
+    row.split("").forEach(function (ch, x) {
+      if (ch !== ".") px.push({ x: x, y: y, ch: ch, color: pixelColor(ch, x) });
+    });
+  });
+  // Se arma de abajo hacia arriba y del centro hacia los lados
+  px.sort(function (a, b) { return (b.y - a.y) || (Math.abs(a.x - 7) - Math.abs(b.x - 7)) || (a.x - b.x); });
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 15 19");
+  svg.setAttribute("shape-rendering", "crispEdges");
+  px.forEach(function (p) {
+    var r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", p.x); r.setAttribute("y", p.y);
+    r.setAttribute("width", 1.02); r.setAttribute("height", 1.02);
+    r.setAttribute("fill", GHOST);
+    p.el = r; p.lit = false;
+    svg.appendChild(r);
+  });
+  trophyEl.appendChild(svg);
+
+  function setTrophy(step) {
+    var target = Math.round(px.length * (step + 1) / N);
+    px.forEach(function (p, k) {
+      var on = k < target;
+      if (on === p.lit) return;
+      p.lit = on;
+      p.el.setAttribute("fill", on ? p.color : GHOST);
+      if (on && !reduce && p.el.animate) {
+        p.el.animate([{ opacity: 0, transform: "translateY(-1.2px)" }, { opacity: 1, transform: "none" }],
+          { duration: 380, delay: Math.max(0, (k - (target - 12)) * 22), easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+      }
+    });
+    trophyEl.classList.toggle("done", step === N - 1);
+  }
+
+  // ----- Marcas del deslizador -----
+  H.forEach(function (h) {
+    var t = document.createElement("span");
+    t.className = "tick";
+    t.style.setProperty("--tc", catColor(h.c));
+    t.appendChild(document.createElement("i"));
+    track.appendChild(t);
+  });
+  var ticks = track.children;
+
+  // Etiquetas de tramo bajo el deslizador
+  SECTIONS.forEach(function (s, k) {
+    var lab = document.createElement("span");
+    lab.textContent = s[2];
+    lab.style.left = (((s[0] + s[1] + 1) / 2) / N * 100) + "%";
+    $("years").appendChild(lab);
+    if (k > 0) {
+      var sep = document.createElement("b");
+      sep.style.left = (s[0] / N * 100) + "%";
+      $("years").appendChild(sep);
+    }
+  });
+
+  // ----- Leyenda e índice -----
+  Object.keys(CATS).forEach(function (k) {
+    var s = document.createElement("span");
+    s.textContent = CATS[k];
+    s.style.setProperty("--lc", catColor(k));
+    $("legend").appendChild(s);
+  });
+  function bigLabel(h) { return isAward(h) ? h.y + "/" + TOTAL_AWARDS : h.y; }
+  var listButtons = [];
+  H.forEach(function (h, i) {
+    SECTIONS.forEach(function (s) {
+      if (s[0] === i) {
+        var sec = document.createElement("li");
+        sec.className = "sec";
+        sec.textContent = s[2];
+        $("list").appendChild(sec);
+      }
+    });
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button";
+    b.style.setProperty("--ic", catColor(h.c));
+    b.innerHTML = '<span class="iy"></span><span class="it"></span>';
+    b.querySelector(".iy").textContent = bigLabel(h);
+    b.querySelector(".it").textContent = h.t;
+    var dd = document.createElement("span");
+    dd.className = "id";
+    dd.textContent = isAward(h) ? (h.c === "goty" ? "Juego del año" : h.d) : CATS[h.c] + ", " + h.d.charAt(0).toLowerCase() + h.d.slice(1);
+    b.querySelector(".it").appendChild(dd);
+    b.addEventListener("click", function () { go(i); toggleIndex(false); });
+    li.appendChild(b);
+    $("list").appendChild(li);
+    listButtons.push(b);
+  });
+
+  function renderBody(h) {
+    var body = $("body");
+    body.textContent = "";
+    if (h.w) {
+      if (h.b) { var p = document.createElement("p"); p.className = "lead"; p.textContent = h.b; body.appendChild(p); }
+      var ul = document.createElement("ul");
+      ul.className = "wl";
+      h.w.forEach(function (row) {
+        var li = document.createElement("li"), k = document.createElement("span"), v = document.createElement("span");
+        k.className = "k"; k.textContent = row[0];
+        v.className = "v"; v.textContent = row[1];
+        li.appendChild(k); li.appendChild(v);
+        ul.appendChild(li);
+      });
+      body.appendChild(ul);
+    } else {
+      var q = document.createElement("p");
+      q.textContent = h.b;
+      body.appendChild(q);
+    }
+    body.scrollTop = 0;
+  }
+
+  function go(i, fromDrag) {
+    i = Math.max(0, Math.min(N - 1, i));
+    if (i === cur) return;
+    var dir = cur < 0 ? 0 : (i > cur ? 1 : -1);
+    cur = i;
+    var h = H[i];
+
+    $("cat").textContent = CATS[h.c];
+    $("when").textContent = h.d;
+    $("title").textContent = h.t;
+    renderBody(h);
+    $("source").textContent = "Fuente: " + h.s;
+    $("counter").textContent = (i + 1) + " / " + N;
+    card.style.setProperty("--cat", catColor(h.c));
+
+    yearEl.textContent = "";
+    if (isAward(h)) {
+      yearEl.appendChild(document.createTextNode(h.y));
+      var sm = document.createElement("small");
+      sm.textContent = "/" + TOTAL_AWARDS;
+      yearEl.appendChild(sm);
+    } else {
+      yearEl.textContent = h.y;
+    }
+
+    var p = N > 1 ? i / (N - 1) : 1, sky = skyAt(p);
+    player.style.setProperty("--sky-top", sky[0]);
+    player.style.setProperty("--sky-mid", sky[1]);
+    player.style.setProperty("--sky-low", sky[2]);
+    player.style.setProperty("--glow", (0.18 + p * 0.82).toFixed(3));
+    setTrophy(i);
+
+    for (var k = 0; k < N; k++) {
+      ticks[k].classList.toggle("on", k === i);
+      ticks[k].classList.toggle("future", k > i);
+    }
+    track.setAttribute("aria-valuenow", i + 1);
+    track.setAttribute("aria-valuetext", "Tarjeta " + (i + 1) + " de " + N + ": " + h.t);
+    $("prev").disabled = i === 0;
+    $("next").disabled = i === N - 1;
+    listButtons.forEach(function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+
+    if (!reduce && dir !== 0 && card.animate) {
+      card.animate([{ opacity: 0, transform: "translateX(" + (dir * 14) + "px)" }, { opacity: 1, transform: "none" }],
+        { duration: fromDrag ? 160 : 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+      if (yearEl.animate) {
+        yearEl.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+          { duration: 360, easing: "cubic-bezier(.2,.7,.2,1)" });
+      }
+    }
+  }
+
+  $("prev").addEventListener("click", function () { go(cur - 1); });
+  $("next").addEventListener("click", function () { go(cur + 1); });
+
+  // Clic o arrastre en el deslizador
+  function idxFromX(x) { var r = track.getBoundingClientRect(); return Math.floor(Math.max(0, Math.min(.9999, (x - r.left) / r.width)) * N); }
+  var dragging = false;
+  track.addEventListener("pointerdown", function (e) { dragging = true; track.setPointerCapture(e.pointerId); go(idxFromX(e.clientX), true); });
+  track.addEventListener("pointermove", function (e) { if (dragging) go(idxFromX(e.clientX), true); });
+  ["pointerup", "pointercancel"].forEach(function (ev) { track.addEventListener(ev, function () { dragging = false; }); });
+
+  // Swipe sobre la tarjeta
+  var sx = null, sy = null;
+  card.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; });
+  card.addEventListener("pointerup", function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+    sx = sy = null;
+  });
+
+  // Teclado
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && indexEl.classList.contains("open")) { toggleIndex(false); indexBtn.focus(); return; }
+    if (indexEl.classList.contains("open")) return;
+    if (e.key === "ArrowRight") { go(cur + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { go(cur - 1); e.preventDefault(); }
+    else if (e.key === "Home") { go(0); e.preventDefault(); }
+    else if (e.key === "End") { go(N - 1); e.preventDefault(); }
+  });
+
+  // Índice
+  function toggleIndex(open) {
+    if (typeof open !== "boolean") open = !indexEl.classList.contains("open");
+    indexEl.classList.toggle("open", open);
+    indexBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    $("indexLabel").textContent = open ? "Cerrar" : "Índice";
+    if (open) {
+      var b = listButtons[cur], ol = $("list");
+      ol.scrollTop = Math.max(0, b.parentNode.offsetTop - ol.clientHeight / 2 + b.offsetHeight / 2);
+      setTimeout(function () { b.focus({ preventScroll: true }); }, 30);
+    }
+  }
+  indexBtn.addEventListener("click", function () { toggleIndex(); });
+
+  go(0);
+})();
+</script>
+</body>
+</html>
