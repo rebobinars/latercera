@@ -25,15 +25,16 @@ button{font:inherit;color:inherit}
 .app{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:780px;margin:0 auto;padding:16px 18px 10px;overflow:hidden}
 
 /* Cabecera */
-.head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.head{margin:0}
 h1{margin:0;font-family:var(--sans);font-weight:780;font-stretch:78%;font-size:28px;line-height:1.02;letter-spacing:-.005em}
-.dek{margin:6px 0 0;font:400 15px/1.4 var(--serif);color:var(--muted);max-width:62ch}
+.dek{margin:0;font:400 16px/1.4 var(--serif);color:var(--ink);max-width:62ch}
+.toolbar{display:flex;align-items:center;gap:8px;margin-top:12px}
 .head-btns{flex:none;display:flex;gap:6px}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:#fff;border-radius:4px;padding:7px 11px;font:650 13px/1 var(--sans);cursor:pointer}
 .btn svg{width:14px;height:14px}
 
 /* Filtros por actor */
-.filters{display:flex;gap:6px;overflow-x:auto;margin:12px -18px 0;padding:2px 18px;scrollbar-width:none}
+.filters{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
 .filters::-webkit-scrollbar{display:none}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:600 12.5px/1 var(--sans);cursor:pointer;white-space:nowrap}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--ink))}
@@ -128,12 +129,12 @@ button.cell:hover{background-color:var(--wash)}
 @media (max-width:540px),(max-height:560px){
   .app{padding:10px 12px 8px}
   h1{font-size:20px}
-  .dek{display:none}
+  .head{display:none}
+  .toolbar{margin-top:0}
   .btn{padding:6px 8px;font-size:12px}
   .head-btns .btn .lbl-long{display:none}
   .head-btns .btn{padding:7px 9px}
   .head-btns .btn svg{width:16px;height:16px}
-  .filters{margin:8px -12px 0;padding:2px 12px}
   .chip{padding:5px 9px;font-size:12px}
   .strip{margin-top:8px}
   .marks{height:11px;font-size:9px;line-height:11px}
@@ -161,10 +162,12 @@ button.cell:hover{background-color:var(--wash)}
 <body>
 <div class="app" id="app">
   <header class="head">
-    <div>
-      <h1>Alerta sanitaria por derrame en Santiago</h1>
-      <p class="dek">Cronología de los cuatro derrames de la mina Los Bronces y lo que hicieron y dijeron las autoridades.</p>
-    </div>
+    <h1 class="sr">Alerta sanitaria por derrame en Santiago</h1>
+    <p class="dek">Cronología de los tres derrames de la mina Los Bronces y lo que hicieron y dijeron las autoridades.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" id="filters" role="toolbar" aria-label="Filtrar por actor"></div>
     <div class="head-btns">
       <button class="btn" id="openMap" aria-haspopup="dialog" aria-controls="mapSheet" aria-label="Mapa del recorrido del agua">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 2c-2 3-6 2-7 5s-4 4-5 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="lbl-long">Mapa</span>
@@ -173,9 +176,7 @@ button.cell:hover{background-color:var(--wash)}
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span class="lbl-long">Índice</span>
       </button>
     </div>
-  </header>
-
-  <div class="filters" id="filters" role="toolbar" aria-label="Filtrar por actor"></div>
+  </div>
 
   <div class="strip" aria-label="Línea de tiempo, del 25 de noviembre al 21 de diciembre">
     <div class="marks" id="marks" aria-hidden="true"></div>
@@ -254,7 +255,7 @@ const EVENTS = [
     ['ambiental','Al día siguiente, la SMA inspecciona la faena junto a la Seremi de Salud y la Dirección General de Aguas (DGA).']],
  src:'La Tercera, SMA'},
 
-{d:'2026-11-27', date:'27 nov.', t:'El segundo derrame: falla la planta de neutralización', spill:2, loc:['faena','estero'],
+{d:'2026-11-27', date:'27 nov.', t:'El segundo derrame: descargas desde la planta de neutralización', spill:2, loc:['faena','estero'],
  fig:['150 L/s','de solución tratada vertida al estero, según constató la SMA el 1 de diciembre','derrame'],
  e:[['derrame','A las 22:00 comienza a salir solución tratada desde la planta de neutralización hacia el mismo estero, a unos 150 litros por segundo. La SMA establecerá después que el clarificador de la planta estaba roto.']],
  src:'La Tercera, SMA'},
@@ -313,8 +314,8 @@ const EVENTS = [
     ['justicia','La SISS recibe un oficio de la Contraloría, que pide conocer las medidas ordenadas a la minera, sus plazos y su cumplimiento.']],
  src:'Reporte Minero, La Tercera'},
 
-{d:'2026-12-11', date:'11 dic.', t:'El tercer derrame: una descarga sin aviso', spill:3, loc:['faena','estero'],
- e:[['derrame','Fiscalizadores de la SMA constatan una nueva descarga al estero San Francisco, que la empresa no había reportado. El personal que los recibe en la faena no sabe qué está pasando. El episodio se conocerá el 14, en el Senado.'],
+{d:'2026-12-11', date:'11 dic.', t:'Una nueva descarga sin aviso', spill:true, loc:['faena','estero'],
+ e:[['derrame','Tres días después de que la SMA diera por cesadas las descargas, sus fiscalizadores constatan una nueva al estero San Francisco, que la empresa no había reportado. El personal que los recibe en la faena no sabe qué está pasando. El episodio se conocerá el 14, en el Senado.'],
     ['ambiental','La SMA cita por segunda vez a declarar a tres ejecutivos de la minera.'],
     /* REVISAR: solo en 24 Horas y Emol */
     ['gobierno','El delegado Codina pide reunirse con el Consejo de Defensa del Estado (CDE) para evaluar acciones contra Anglo American: “La situación no se ha superado”.'],
@@ -371,7 +372,7 @@ const EVENTS = [
     ['anglo','A las 21:32, una ingeniera de la minera avisa a la SMA de un problema en la planta neutralizadora.']],
  src:'La Tercera'},
 
-{d:'2026-12-19', date:'19 dic.', t:'El cuarto derrame y la paralización de la mina', spill:4, loc:['faena','estero','bocatomas'],
+{d:'2026-12-19', date:'19 dic.', t:'El tercer derrame y la paralización de la mina', spill:3, loc:['faena','estero','bocatomas'],
  fig:['340 L/s','de solución rica en metales disueltos hacia el estero San Francisco, según Senapred y la SMA','derrame'],
  e:[['derrame','A las 00:30, según la SMA, comienza una descarga de PLS, la solución de lixiviación cargada de metales, desde el muro cut off de la faena. La empresa avisa por WhatsApp. Senapred atribuye el vertido a una “falla operacional en la Planta de Neutralización”. El agua del estero se tiñe de verde.'],
     ['ambiental','La SMA pide paralizar la faena por 30 días: “Es urgente que estas descargas cesen por completo”. El Segundo Tribunal Ambiental autoriza 10 días corridos, salvo las labores para controlar la contingencia. Ibarra: la descarga “aún no está controlada”.'],
@@ -503,7 +504,7 @@ for (let k = 0; k < nDays; k++){
   const i = byDate[iso(start + k * DAY)];
   track.appendChild(i !== undefined ? makeCell(i) : spacer('cell'));
   const m = spacer('');
-  if (i !== undefined && EVENTS[i].spill) m.textContent = EVENTS[i].spill;
+  if (i !== undefined && typeof EVENTS[i].spill === 'number') m.textContent = EVENTS[i].spill;
   marks.appendChild(m);
 }
 [[1,'9 nov.'],[3,'25 nov.'],[9,'1 dic.'],[16,'8'],[23,'15'],[29,'21 dic.','end']].forEach(([c, txt, cls]) => {
