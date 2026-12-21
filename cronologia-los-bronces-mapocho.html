@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Los Bronces y el Mapocho, día a día</title>
+<title>Alerta sanitaria por derrame en Santiago</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -28,8 +28,9 @@ button{font:inherit;color:inherit}
 .head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 h1{margin:0;font-family:var(--sans);font-weight:780;font-stretch:78%;font-size:28px;line-height:1.02;letter-spacing:-.005em}
 .dek{margin:6px 0 0;font:400 15px/1.4 var(--serif);color:var(--muted);max-width:62ch}
-.index-btn{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:#fff;border-radius:4px;padding:7px 11px;font:650 13px/1 var(--sans);cursor:pointer}
-.index-btn svg{width:14px;height:14px}
+.head-btns{flex:none;display:flex;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:#fff;border-radius:4px;padding:7px 11px;font:650 13px/1 var(--sans);cursor:pointer}
+.btn svg{width:14px;height:14px}
 
 /* Filtros por actor */
 .filters{display:flex;gap:6px;overflow-x:auto;margin:12px -18px 0;padding:2px 18px;scrollbar-width:none}
@@ -40,7 +41,7 @@ h1{margin:0;font-family:var(--sans);font-weight:780;font-stretch:78%;font-size:2
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip[aria-pressed="true"] i{box-shadow:0 0 0 1.5px #fff}
 
-/* Franja de días: el río */
+/* Franja de días */
 .strip{margin-top:12px}
 .marks,.track,.axis{display:grid;grid-template-columns:var(--cols)}
 .marks{height:13px;font:700 10px/13px var(--sans);color:var(--derrame);text-align:center}
@@ -69,8 +70,13 @@ button.cell:hover{background-color:var(--wash)}
 @keyframes inL{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 .card-head{display:flex;align-items:baseline;gap:14px;padding:12px 0 6px}
 .date{margin:0;flex:none;font:800 44px/.9 var(--sans);font-stretch:66%;letter-spacing:-.01em}
-.title{margin:0;font:720 21px/1.12 var(--sans);font-stretch:86%}
+.title{margin:0;flex:1;font:720 21px/1.12 var(--sans);font-stretch:86%}
+.thumb{align-self:flex-start;flex:none;width:200px;margin:0;padding:0;border:0;background:none;cursor:pointer;text-align:right}
+.thumb svg{display:block;width:100%;height:auto}
+.thumb span{display:block;margin-top:3px;font:500 11px/1.3 var(--sans);color:var(--muted)}
+.thumb:hover span{color:var(--ink);text-decoration:underline}
 .card-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:10px}
+.card-body.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 34px),transparent)}
 .fig{display:flex;align-items:baseline;gap:10px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
 .fig b{font:800 30px/1 var(--sans);font-stretch:70%;color:var(--c);white-space:nowrap}
 .fig span{font:400 14px/1.35 var(--serif);color:var(--muted)}
@@ -80,8 +86,19 @@ button.cell:hover{background-color:var(--wash)}
 .who i{flex:none;width:9px;height:9px;border-radius:2px;background:var(--c);transform:translateY(1px)}
 .entries p{margin:0;font:400 16px/1.5 var(--serif)}
 .entries li.dim,.fig.dim{opacity:.28}
-.card-body.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 34px),transparent)}
 .src{margin:10px 0 0;font:400 12px/1.4 var(--sans);color:var(--muted)}
+
+/* Esquema del río */
+.map{margin:6px 0 4px}
+.map svg{display:block;width:100%;height:auto}
+.map figcaption,.map-note{margin:8px 0 0;font:400 13px/1.45 var(--serif);color:var(--muted)}
+.m-river{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.m-pt{fill:#fff;stroke:#8A97A0;stroke-width:1.5}
+.m-pt.on{fill:var(--ink);stroke:#fff;stroke-width:2}
+.m-t{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+.m-t.river{font-family:var(--serif);font-style:italic;fill:#6E8792}
+.m-t.pt{font-weight:500}
+.m-t.pt.on{fill:var(--ink);font-weight:700}
 
 /* Navegación */
 .controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px solid var(--line)}
@@ -92,26 +109,30 @@ button.cell:hover{background-color:var(--wash)}
 .count{font:500 13px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
 .foot{margin:8px 0 0;font:400 11.5px/1.35 var(--sans);color:var(--muted)}
 
-/* Índice */
-.index{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#fff;padding:16px 18px 12px}
-.index[hidden]{display:none}
-.index-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:8px}
-.index-head h2{margin:0;font:780 22px/1 var(--sans);font-stretch:78%}
-.index ol{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;overscroll-behavior:contain}
-.index li button{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:9px 2px;cursor:pointer}
-.index li button:hover,.index li button[aria-current="true"]{background:var(--wash)}
-.index .d{font:800 17px/1 var(--sans);font-stretch:68%;white-space:nowrap}
-.index .t{font:500 14.5px/1.3 var(--sans)}
-.index .ds{display:flex;gap:3px}
-.index .ds i{width:6px;height:6px;border-radius:50%;background:var(--c)}
-.index .credits{margin:10px 0 0;font:400 12px/1.45 var(--sans);color:var(--muted)}
+/* Hojas: índice y mapa */
+.sheet{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#fff;padding:16px 18px 12px}
+.sheet[hidden]{display:none}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sheet-head h2{margin:0;font:780 22px/1 var(--sans);font-stretch:78%}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.sheet ol{list-style:none;margin:0;padding:0}
+.sheet li button{display:grid;grid-template-columns:4.6em 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:9px 2px;cursor:pointer}
+.sheet li button:hover,.sheet li button[aria-current="true"]{background:var(--wash)}
+.sheet .d{font:800 17px/1 var(--sans);font-stretch:68%;white-space:nowrap}
+.sheet .t{font:500 14.5px/1.3 var(--sans)}
+.sheet .ds{display:flex;gap:3px}
+.sheet .ds i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.credits{margin:10px 0 0;font:400 12px/1.45 var(--sans);color:var(--muted)}
 
 /* Formato compacto: portada (350 x 450) y móviles */
 @media (max-width:540px),(max-height:560px){
   .app{padding:10px 12px 8px}
   h1{font-size:20px}
   .dek{display:none}
-  .index-btn{padding:6px 9px;font-size:12px}
+  .btn{padding:6px 8px;font-size:12px}
+  .head-btns .btn .lbl-long{display:none}
+  .head-btns .btn{padding:7px 9px}
+  .head-btns .btn svg{width:16px;height:16px}
   .filters{margin:8px -12px 0;padding:2px 12px}
   .chip{padding:5px 9px;font-size:12px}
   .strip{margin-top:8px}
@@ -123,6 +144,7 @@ button.cell:hover{background-color:var(--wash)}
   .card-head{gap:10px;padding:9px 0 4px}
   .date{font-size:32px}
   .title{font-size:17px}
+  .thumb{display:none}
   .fig b{font-size:24px}
   .fig span{font-size:13px}
   .entries li{grid-template-columns:1fr;gap:3px;padding:9px 0}
@@ -130,7 +152,7 @@ button.cell:hover{background-color:var(--wash)}
   .who{font-size:12px}
   .nav{padding:8px 11px;font-size:13px}
   .foot{display:none}
-  .index{padding:10px 12px 8px}
+  .sheet{padding:10px 12px 8px}
 }
 @media (max-width:400px){.nav .lbl{display:none}}
 @media (prefers-reduced-motion:reduce){.card.inR,.card.inL{animation:none}.entries li{transition:none}}
@@ -140,12 +162,17 @@ button.cell:hover{background-color:var(--wash)}
 <div class="app" id="app">
   <header class="head">
     <div>
-      <h1>Los Bronces y el Mapocho, día a día</h1>
-      <p class="dek">Los cuatro derrames de la mina de Anglo American y lo que hicieron y dijeron la empresa, Aguas Andinas, el gobierno, los alcaldes y la autoridad ambiental.</p>
+      <h1>Alerta sanitaria por derrame en Santiago</h1>
+      <p class="dek">Cronología de los cuatro derrames de la mina Los Bronces y lo que hicieron y dijeron las autoridades.</p>
     </div>
-    <button class="index-btn" id="openIndex" aria-haspopup="dialog" aria-controls="index">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Índice
-    </button>
+    <div class="head-btns">
+      <button class="btn" id="openMap" aria-haspopup="dialog" aria-controls="mapSheet" aria-label="Mapa del recorrido del agua">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 2c-2 3-6 2-7 5s-4 4-5 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="lbl-long">Mapa</span>
+      </button>
+      <button class="btn" id="openIndex" aria-haspopup="dialog" aria-controls="indexSheet" aria-label="Índice">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span class="lbl-long">Índice</span>
+      </button>
+    </div>
   </header>
 
   <div class="filters" id="filters" role="toolbar" aria-label="Filtrar por actor"></div>
@@ -172,181 +199,262 @@ button.cell:hover{background-color:var(--wash)}
   </nav>
   <p class="foot">Fuente principal: La Tercera. También SMA, Senapred y Gobierno de Chile, entre otras. Cada día indica sus fuentes. Actualizado el 21 de diciembre de 2026.</p>
 
-  <section class="index" id="index" role="dialog" aria-modal="true" aria-labelledby="indexTitle" hidden>
-    <div class="index-head">
+  <section class="sheet" id="indexSheet" role="dialog" aria-modal="true" aria-labelledby="indexTitle" hidden>
+    <div class="sheet-head">
       <h2 id="indexTitle">Índice</h2>
-      <button class="index-btn" id="closeIndex">Cerrar</button>
+      <button class="btn" data-close>Cerrar</button>
     </div>
-    <ol id="indexList"></ol>
-    <p class="credits">Fuente principal: La Tercera. Además: Superintendencia del Medio Ambiente, Senapred, Gobierno de Chile, Aguas Andinas, Anglo American, CIPER, Emol, Ex-Ante, 24 Horas, BioBío, Pauta, T13, El Dínamo y Reporte Minero. Actualizado el 21 de diciembre de 2026.</p>
+    <div class="sheet-body">
+      <ol id="indexList"></ol>
+      <p class="credits">Fuente principal: La Tercera. Además: Superintendencia del Medio Ambiente, Senapred, Gobierno de Chile, Sernageomin, Aguas Andinas, Anglo American, CIPER y Reporte Minero. Actualizado el 21 de diciembre de 2026.</p>
+    </div>
+  </section>
+
+  <section class="sheet" id="mapSheet" role="dialog" aria-modal="true" aria-labelledby="mapTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="mapTitle">Del yacimiento al Mapocho</h2>
+      <button class="btn" data-close>Cerrar</button>
+    </div>
+    <div class="sheet-body">
+      <figure class="map" id="mapFigure"></figure>
+    </div>
   </section>
 </div>
 
 <script>
 const ACTORS = {
   contexto:  {who:'Contexto'},
-  derrame:   {who:'Derrame',             chip:'Derrames'},
-  anglo:     {who:'Anglo American',      chip:'Anglo American'},
-  aguas:     {who:'Aguas Andinas',       chip:'Aguas Andinas'},
-  ambiental: {who:'Autoridad ambiental', chip:'Autoridad ambiental'},
-  gobierno:  {who:'Gobierno',            chip:'Gobierno'},
+  derrame:   {who:'Derrame',               chip:'Derrames'},
+  anglo:     {who:'Anglo American',        chip:'Anglo American'},
+  aguas:     {who:'Aguas Andinas',         chip:'Aguas Andinas'},
+  ambiental: {who:'Autoridad ambiental',   chip:'Autoridad ambiental'},
+  gobierno:  {who:'Gobierno',              chip:'Gobierno'},
   locales:   {who:'Gobernador y alcaldes', chip:'Gobernador y alcaldes'},
-  justicia:  {who:'Justicia',            chip:'Justicia'}
+  justicia:  {who:'Justicia',              chip:'Justicia'}
 };
 
+/* Lugares del esquema del río */
+const PLACES = {
+  faena:'Faena Los Bronces', estero:'Estero San Francisco', arrayan:'El Arrayán',
+  captacion:'Captación de Aguas Cordillera', vitacura:'Vitacura', bocatomas:'Bocatomas de riego'
+};
+
+/* Los textos marcados con REVISAR no aparecen en La Tercera ni en fuentes oficiales. */
 const EVENTS = [
-{d:'2026-11-09', date:'9 nov.', t:'Antes del derrame',
+{d:'2026-11-09', date:'9 nov.', t:'Antes del derrame', loc:['faena'], map:true,
  e:[['contexto','Los Bronces, de Anglo American, opera en la cordillera de Lo Barnechea, en la cuenca alta del Mapocho. Sus aguas escurren al estero San Francisco, afluente del río. Aguas abajo, Aguas Cordillera, filial de Aguas Andinas, capta agua para sectores de Lo Barnechea, Vitacura y Las Condes.'],
     ['anglo','Informa a la Superintendencia del Medio Ambiente (SMA) de una gran acumulación de nieve en la faena, 16 días antes del primer derrame.']],
- src:'Reporte Minero, Emol'},
+ src:'Reporte Minero'},
 
-{d:'2026-11-25', date:'25 nov.', t:'El primer derrame: solución ácida al estero', spill:1,
- fig:['3 horas','duró el rebalse hacia el estero San Francisco','derrame'],
- e:[['derrame','Una falla eléctrica detiene las bombas de la planta de cátodos y la solución ácida que la mina usa para extraer cobre rebalsa de sus piscinas. Durante cerca de tres horas escurre al estero San Francisco, afluente del Mapocho.'],
-    ['aguas','Suspende por primera vez la captación de agua en el Mapocho.'],
-    ['ambiental','Al día siguiente, la SMA hace su primera inspección en la faena.']],
- src:'SMA, Ex-Ante, Emol'},
+{d:'2026-11-25', date:'25 nov.', t:'El primer derrame: solución ácida al estero', spill:1, loc:['faena','estero','captacion'],
+ fig:['3 horas','duró el rebalse hacia el estero San Francisco, según la SMA','derrame'],
+ e:[['derrame','A las 2:24, una falla eléctrica detiene las bombas de la planta de cátodos que contienen la solución ácida usada para extraer cobre. Rebalsan 5,6 millones de litros y, durante cerca de tres horas, parte de la solución escurre al estero San Francisco, afluente del Mapocho.'],
+    ['anglo','Avisa a la Junta de Vigilancia del río y a Aguas Andinas a las 15:00, y a la SMA y la Superintendencia de Servicios Sanitarios (SISS) a las 18:15, 16 horas después de la falla.'],
+    ['aguas','Detiene de forma preventiva tres plantas que abastecen a Lo Barnechea, Vitacura y Las Condes. Las reanuda más tarde ese día.'],
+    ['ambiental','Al día siguiente, la SMA inspecciona la faena junto a la Seremi de Salud y la Dirección General de Aguas (DGA).']],
+ src:'La Tercera, SMA'},
 
-{d:'2026-11-27', date:'27 nov.', t:'El segundo derrame: falla la planta de neutralización', spill:2,
- fig:['150 L/s','de solución vertida al estero, según constató la SMA','derrame'],
- e:[['derrame','A las 22:00 comienza a salir solución desde la planta de neutralización hacia el mismo estero, a unos 150 litros por segundo. La SMA establecerá después que el clarificador de la planta estaba roto.']],
- src:'SMA, Emol'},
+{d:'2026-11-27', date:'27 nov.', t:'El segundo derrame: falla la planta de neutralización', spill:2, loc:['faena','estero'],
+ fig:['150 L/s','de solución tratada vertida al estero, según constató la SMA el 1 de diciembre','derrame'],
+ e:[['derrame','A las 22:00 comienza a salir solución tratada desde la planta de neutralización hacia el mismo estero, a unos 150 litros por segundo. La SMA establecerá después que el clarificador de la planta estaba roto.']],
+ src:'La Tercera, SMA'},
 
-{d:'2026-11-29', date:'29 nov.', t:'Un aviso 44 horas después',
+{d:'2026-11-29', date:'29 nov.', t:'Un aviso 44 horas después', loc:['faena'],
  fig:['44 h 46 min','tardó la minera en reportar la contingencia. El plazo es de 24 horas','anglo'],
  e:[['anglo','A las 18:46 reporta el episodio del 27 como un “envío temporal de flujos neutralizados” al estero. Ni ese reporte ni uno complementario del 1 de diciembre mencionan la rotura del clarificador.'],
     ['ambiental','El retraso y esa omisión serán la base del cargo gravísimo que la SMA formulará el 17 de diciembre.']],
  src:'SMA, CIPER'},
 
-{d:'2026-12-01', date:'1 dic.', t:'Seis plantas de agua potable, detenidas',
+{d:'2026-12-01', date:'1 dic.', t:'Seis plantas de agua potable, detenidas', loc:['estero','captacion'],
  fig:['6 de 8','plantas de Aguas Cordillera paralizadas','aguas'],
  e:[['aguas','Informa que su filial Aguas Cordillera mantiene detenidas, de forma preventiva, seis de sus ocho plantas, que abastecen a sectores de Lo Barnechea, Vitacura y Las Condes. Es la segunda vez que suspende la captación en el Mapocho. El suministro se sostiene con agua del Maipo.'],
     ['ambiental','En su segunda visita, la SMA constata la descarga de 150 litros por segundo al San Francisco.'],
     ['anglo','Atribuye la acumulación de agua a un deshielo acelerado por El Niño: hasta 12 metros de nieve en algunos sectores, frente a los 6 habituales.']],
- src:'La Tercera, Aguas Andinas, Reporte Minero'},
+ src:'La Tercera, SMA, Aguas Andinas, Reporte Minero'},
 
-{d:'2026-12-02', date:'2 dic.', t:'La SMA ordena frenar las descargas',
+{d:'2026-12-02', date:'2 dic.', t:'La SMA ordena frenar las descargas', loc:['faena','estero'],
  e:[['ambiental','Dicta medidas urgentes y transitorias: reducir de inmediato los vertidos al San Francisco, desviar la solución a tranques, analizar el río a diario en cinco puntos y citar a declarar a tres ejecutivos. El permiso ambiental, recuerda, admite descargar al río solo como “última opción aplicable”.'],
-    ['locales','El gobernador Claudio Orrego y el alcalde de Lo Barnechea, Felipe Alessandri, piden investigar lo ocurrido y reforzar la fiscalización. Según Alessandri, el municipio supo del episodio horas después y por la Junta de Vigilancia del río, sin aviso directo de la minera.'],
+    ['locales','El gobernador Claudio Orrego y el alcalde de Lo Barnechea, Felipe Alessandri, piden investigar lo ocurrido y reforzar la fiscalización. Según Alessandri, el municipio supo del primer episodio horas después y por la Junta de Vigilancia del río, sin aviso directo de la minera.'],
     ['anglo','Según reveló CIPER, ese mismo día vierte más agua al estero para vaciar y reparar en seco el clarificador.']],
- src:'La Tercera, SMA, Emol, CIPER'},
+ src:'La Tercera, SMA, CIPER'},
 
-{d:'2026-12-04', date:'4 dic.', t:'Los alcaldes piden certezas',
+{d:'2026-12-04', date:'4 dic.', t:'Los alcaldes piden certezas', loc:['arrayan','captacion'],
+ fig:['7,01 mg/L','de manganeso disuelto en el Mapocho, en mediciones del 3 de diciembre','derrame'],
  e:[['locales','En una reunión en Lo Barnechea con la minera, Alessandri acusa que “esto se avisó tarde y se avisó mal”. Camila Merino (Vitacura) y Catalina San Martín (Las Condes) exigen una fecha para el fin de las descargas. El Gobierno de Santiago oficia a cinco organismos fiscalizadores y toma muestras en el río.'],
     ['anglo','Informa que estabilizó el sistema de bombeo y anuncia monitoreo de la calidad del agua en 20 puntos.']],
- src:'La Tercera, Reporte Minero, CNN Chile'},
+ src:'La Tercera, Anglo American, Reporte Minero'},
 
-{d:'2026-12-05', date:'5 dic.', t:'El fantasma del racionamiento',
+{d:'2026-12-05', date:'5 dic.', t:'El fantasma del racionamiento', loc:['captacion'],
  e:[['locales','Orrego advierte que, si Anglo American no resuelve la contaminación, la región podría racionar agua por primera vez. Según Aguas Andinas, dice, el manganeso en el río está 11 veces sobre el nivel que permite potabilizar.'],
     ['gobierno','La Delegación Presidencial descarta el racionamiento y asegura que el suministro y la calidad del agua potable se mantienen con normalidad.'],
     ['anglo','Felipe Rau, gerente general de Los Bronces, anuncia trabajo continuo, reportes diarios a la autoridad y el apoyo técnico del Centro de Ecología Aplicada.']],
- src:'La Tercera, Emol, Reporte Minero'},
+ src:'La Tercera, Reporte Minero'},
 
-{d:'2026-12-06', date:'6 dic.', t:'Vitacura cierra el acceso al río',
- e:[['locales','La Municipalidad de Vitacura restringe el ingreso al lecho del Mapocho y pide a los vecinos no bajar al río.'],
+{d:'2026-12-06', date:'6 dic.', t:'Vitacura cierra el acceso al río', loc:['vitacura'],
+ e:[['locales','La Municipalidad de Vitacura cierra de forma preventiva los accesos al lecho del Mapocho y llama a los vecinos “a no descender ni ingresar al lecho del río”.'],
     ['anglo','Informa una reducción significativa de las descargas. Rau habla de “uno de los eventos naturales más complejos” que ha enfrentado la operación.']],
- src:'Pauta, Reporte Minero'},
+ src:'La Tercera, Reporte Minero'},
 
-{d:'2026-12-07', date:'7 dic.', t:'La SMA suma exigencias',
+{d:'2026-12-07', date:'7 dic.', t:'La SMA suma exigencias', loc:['estero','captacion'],
  e:[['ambiental','Dicta nuevas medidas: reportes diarios hasta siete días después del cese total de las descargas, un programa de vigilancia del sistema que conduce los flujos y un plan preventivo ante lluvias y fallas. Según la SMA, los vertidos ya bajaron “casi en su totalidad”.'],
     ['aguas','Mantiene suspendida la captación, aunque los monitoreos muestran mejoras. La retomará cuando se verifique el pleno restablecimiento de la calidad del agua.'],
+    ['gobierno','La Seremi de Salud anuncia dos sumarios sanitarios contra la minera.'],
     ['anglo','Asegura que recibió 13 visitas de fiscalización en 12 días.']],
- src:'SMA, Emol, Reporte Minero'},
+ src:'SMA, La Tercera, Reporte Minero'},
 
-{d:'2026-12-08', date:'8 dic.', t:'“Descarga cero”',
+{d:'2026-12-08', date:'8 dic.', t:'La SMA da por cesadas las descargas', loc:['estero'],
  e:[['ambiental','La SMA informa que constató la detención de la descarga al San Francisco y que el reporte de la mañana “evidenció descarga cero”.'],
     ['gobierno','El delegado presidencial, Germán Codina, descarta un riesgo inminente de racionamiento de agua potable.'],
     ['aguas','Las seis plantas siguen detenidas.']],
- src:'La Tercera, Emol'},
+ src:'SMA, La Tercera'},
 
-{d:'2026-12-10', date:'10 dic.', t:'Diques ante la lluvia',
- e:[['anglo','Ante un sistema frontal pronosticado, anuncia la construcción de cuatro diques en el sector del San Francisco.']],
- src:'Reporte Minero'},
+{d:'2026-12-10', date:'10 dic.', t:'Diques ante la lluvia', loc:['estero'],
+ e:[['anglo','Ante un sistema frontal pronosticado, anuncia la construcción de cuatro diques en el sector del San Francisco.'],
+    ['justicia','La SISS recibe un oficio de la Contraloría, que pide conocer las medidas ordenadas a la minera, sus plazos y su cumplimiento.']],
+ src:'Reporte Minero, La Tercera'},
 
-{d:'2026-12-11', date:'11 dic.', t:'El tercer derrame: una descarga sin aviso', spill:3,
- e:[['derrame','Fiscalizadores de la SMA constatan una nueva descarga al estero San Francisco. El personal que los recibe en la faena no sabe qué está pasando. El episodio se conocerá el 14, en el Senado.'],
+{d:'2026-12-11', date:'11 dic.', t:'El tercer derrame: una descarga sin aviso', spill:3, loc:['faena','estero'],
+ e:[['derrame','Fiscalizadores de la SMA constatan una nueva descarga al estero San Francisco, que la empresa no había reportado. El personal que los recibe en la faena no sabe qué está pasando. El episodio se conocerá el 14, en el Senado.'],
     ['ambiental','La SMA cita por segunda vez a declarar a tres ejecutivos de la minera.'],
+    /* REVISAR: solo en 24 Horas y Emol */
     ['gobierno','El delegado Codina pide reunirse con el Consejo de Defensa del Estado (CDE) para evaluar acciones contra Anglo American: “La situación no se ha superado”.'],
-    ['locales','Alessandri anuncia que irá a la Contraloría. Sobre los comunicados de la minera, reclama: “No me muestran ningún certificado técnico”.']],
- src:'La Tercera, Emol, 24 Horas'},
+    /* REVISAR: la cita y lo de la Contraloría solo están en Emol. Lo de “máximas sanciones” está en La Tercera */
+    ['locales','Alessandri anuncia que irá a la Contraloría. Sobre los comunicados de la minera, reclama: “No me muestran ningún certificado técnico”. Tras la nueva citación, pide “máximas sanciones” para la empresa.']],
+ src:'La Tercera, SMA'},
 
-{d:'2026-12-12', date:'12 dic.', t:'Los municipios preparan acciones legales',
- e:[['locales','Vitacura, Las Condes y Lo Barnechea anuncian que evaluarán acciones legales conjuntas contra Anglo American. Orrego las respalda y propone suspender las descargas y revisar los permisos ambientales de la faena.'],
+{d:'2026-12-12', date:'12 dic.', t:'Los municipios preparan acciones legales', loc:['faena'],
+ e:[['locales','Vitacura, Las Condes y Lo Barnechea anuncian que estudian acciones legales conjuntas contra Anglo American. Orrego las respalda, pide revisar los permisos de Los Bronces y propone prohibir de forma absoluta que la faena descargue residuos en cursos de agua.'],
     ['anglo','Designa al vicepresidente Benjamín Martinich para liderar la respuesta y presenta un plan de cinco ejes, con un grupo asesor externo.'],
-    ['aguas','Califica de “falsas y desinformadas” algunas informaciones y precisa que el agua de las tres comunas viene del Maipo y de fuentes subterráneas.']],
- src:'24 Horas, Emol, Reporte Minero'},
+    ['aguas','Ante “comunicaciones falsas y desinformadas” en redes sociales, reitera que seis de sus plantas siguen detenidas desde que detectó las anomalías.']],
+ src:'La Tercera, Reporte Minero'},
 
-{d:'2026-12-14', date:'14 dic.', t:'La crisis llega al Senado',
- fig:['16,93 mg/L','de manganeso en el río San Francisco, frente a 0,74 antes del evento','aguas'],
- e:[['anglo','Ante la Comisión de Medio Ambiente, Rau atribuye las descargas a un evento climático sin precedente en los 46 años de registros meteorológicos de la faena.'],
-    ['ambiental','El superintendente Emanuel Ibarra revela la descarga del 11 de diciembre y asegura que no hay riesgo para el agua potable.'],
-    ['aguas','Su gerente general, José Sáez, reporta 8,28 mg/L de manganeso en la captación. Las plantas, dice, no volverán a operar hasta que el río sostenga una calidad apta para potabilizar.'],
+{d:'2026-12-14', date:'14 dic.', t:'La crisis llega al Senado', loc:['estero','captacion','bocatomas'],
+ fig:['8,28 mg/L','de manganeso en la captación de Aguas Andinas. Para volver a potabilizar, el protocolo acordado con la SISS exige 0,6','aguas'],
+ e:[/* REVISAR: lo de los 46 años solo está en Emol. Los 12 metros de nieve están en La Tercera */
+    ['anglo','Ante la Comisión de Medio Ambiente del Senado, Felipe Rau atribuye las descargas a un evento climático sin precedente en los 46 años de registros meteorológicos de la faena, con cerca de 12 metros de nieve acumulada este año.'],
+    ['ambiental','El superintendente Emanuel Ibarra revela que el 11 de diciembre sus fiscalizadores encontraron una descarga no reportada y que el 7 envió los antecedentes al Ministerio Público, donde ya hay una causa abierta.'],
+    /* REVISAR: 16,93 y 0,74 mg/L solo están en 24 Horas. El resto está en La Tercera */
+    ['aguas','Su gerente general, José Sáez, explica que antes de los vertimientos el manganeso estaba entre 0,2 y 0,3 mg/L. En el río San Francisco llega a 16,93 mg/L, frente a 0,74 antes del evento. No es posible prever cuándo volverán a operar las plantas.'],
     ['locales','Merino, en representación de las tres comunas, exige un plan verificable: “Vamos a ejercer todas las acciones legales que correspondan”.'],
     ['gobierno','Codina informa que se pidieron análisis de las 29 bocatomas de la segunda sección de riego del Mapocho.']],
- src:'La Tercera, 24 Horas, Emol'},
+ src:'La Tercera'},
 
-{d:'2026-12-15', date:'15 dic.', t:'Seis descargas más',
- e:[['derrame','El reporte de la minera consigna seis nuevas descargas al San Francisco, el 7, 12, 13 y 14 de diciembre, según CIPER. En esos documentos, BioBío cuenta al menos 13 filtraciones, roturas o derrames desde el 7.'],
+{d:'2026-12-15', date:'15 dic.', t:'Seis descargas más', loc:['estero'],
+ e:[/* REVISAR: el conteo de 13 filtraciones solo está en BioBío. Lo de CIPER y Sernageomin tiene respaldo */
+    ['derrame','El reporte de la minera consigna seis nuevas descargas al San Francisco, el 7, 12, 13 y 14 de diciembre, según CIPER. Sus reportes registran al menos 13 filtraciones, roturas o derrames desde el 7. Sernageomin constató además el rebose de 450 m³ en una canaleta de conducción entre el 11 y el 13.'],
+    /* REVISAR: solo en Emol y CNN Chile */
     ['locales','San Martín advierte que un racionamiento en Las Condes, Vitacura y Lo Barnechea “es una posibilidad real”.']],
- src:'CIPER, BioBío, Emol'},
+ src:'CIPER, La Tercera'},
 
-{d:'2026-12-16', date:'16 dic.', t:'Mejora según Anglo, alerta por el riego',
+{d:'2026-12-16', date:'16 dic.', t:'Mejora según Anglo, alerta por el riego', loc:['arrayan','captacion'],
  fig:['94 veces','el límite de manganeso para riego, en El Arrayán (muestras del 4 de diciembre)','locales'],
- e:[['anglo','Afirma que el manganeso en el Mapocho muestra “una mejora sostenida” desde el 8 de diciembre. La última medición en Puente Ñilhue, cerca de las plantas, marca 0,8 mg/L.'],
+ e:[['anglo','Informa que el manganeso en el Mapocho muestra “una evolución favorable desde el 8 de diciembre”. En Puente Ñilhue, cerca de las plantas, promedió 1,9 mg/L entre el 8 y el 16, y la última medición marca 0,8 mg/L.'],
     ['locales','Un estudio del Gobierno de Santiago detecta hasta 18,77 mg/L de manganeso en El Arrayán. La norma de riego fija un máximo de 0,2 mg/L.'],
     ['ambiental','CIPER revela un informe de la SMA según el cual las descargas no cumplen las exigencias del permiso ambiental de la faena.'],
-    ['aguas','“Ni un metro cúbico de estas plantas salió para el consumo en la red”, asegura la sanitaria.']],
- src:'Emol, CIPER, Reporte Minero, El Dínamo'},
+    ['aguas','Reitera que, desde el inicio de la emergencia, “ningún metro cúbico” fue producido por las plantas que se abastecen del Mapocho.']],
+ src:'Anglo American, Aguas Andinas, CIPER, Reporte Minero'},
 
-{d:'2026-12-17', date:'17 dic.', t:'Tres cargos y riesgo de clausura',
+{d:'2026-12-17', date:'17 dic.', t:'Tres cargos y riesgo de clausura', loc:['faena','estero'],
  fig:['US$13,8 millones','multa máxima, además de la clausura o la revocación del permiso ambiental','ambiental'],
- e:[['ambiental','La SMA formula tres cargos contra Anglo American Sur. Gravísimo: reportar tarde y de forma incompleta la contingencia del 27 de noviembre. Grave: no prevenir las descargas, con daño ambiental en la calidad de las aguas. Leve: no transmitir en línea el monitoreo del tranque Pérez Caldera. La empresa no puede presentar un programa de cumplimiento.'],
-    ['justicia','La SMA envía los antecedentes al Ministerio Público, que abre una investigación penal, y al CDE, por el eventual daño ambiental.'],
-    ['anglo','Responde que la información “se ha entregado de buena fe” y que informó a tiempo y de forma completa.'],
+ e:[['ambiental','La SMA formula tres cargos contra Anglo American Sur. Gravísimo: reportar tarde y de forma incompleta la contingencia del 27 de noviembre. Grave: no prevenir las descargas, con daño ambiental en la calidad de las aguas. Leve: no transmitir en línea el monitoreo del tranque Pérez Caldera. La ministra Francisca Toledo destaca que la investigación tomó 22 días, cuando un proceso así suele demorar más de 500.'],
+    ['justicia','Los antecedentes pasan al Ministerio Público, que abre una investigación penal, al CDE, por el eventual daño ambiental, y a la Contraloría.'],
+    ['anglo','“La información se ha entregado de buena fe”, responde la compañía, que analiza los cargos y contestará dentro de los plazos.'],
     ['gobierno','Codina: “Si hay que suspender las faenas de la minera, así tendrá que ser”.'],
-    ['locales','Orrego insiste en decretar alerta sanitaria por quienes se abastecen de norias y pozos. Alessandri acusa una “negligencia inexcusable”.']],
- src:'SMA, La Tercera, Emol'},
+    /* REVISAR: “negligencia inexcusable” solo está en Emol. El resto está en La Tercera */
+    ['locales','Orrego insiste en decretar alerta sanitaria por quienes se abastecen de norias y pozos. Alessandri acusa una “negligencia inexcusable”, pide revisar el permiso ambiental y resume: “Ha sido un desastre completo”. San Martín exige a la minera poner término definitivo a los vertimientos.']],
+ src:'SMA, La Tercera'},
 
-{d:'2026-12-18', date:'18 dic.', t:'La Fiscalía entra a la mina',
- e:[['justicia','El fiscal Manuel Zará, de la Fiscalía Metropolitana Oriente, encabeza diligencias en Los Bronces junto a la PDI y la SMA. Los peritos toman muestras entre las 10:00 y las 19:00 y se incautan equipos.'],
-    ['anglo','A las 21:32, una ingeniera de la minera avisa a la SMA de un problema en la planta neutralizadora, según mensajes revelados por T13.']],
- src:'Ex-Ante, T13'},
+{d:'2026-12-18', date:'18 dic.', t:'La Fiscalía entra a la mina', loc:['faena'],
+ e:[['justicia','El fiscal Manuel Zará, de la Fiscalía Metropolitana Oriente, encabeza diligencias en Los Bronces con la PDI y la SMA. Durante cerca de nueve horas se toman muestras de agua y se incautan equipos electrónicos en la planta de cátodos. Buscan reconstruir los episodios del 25 y 27 de noviembre.'],
+    ['locales','Merino advierte: “Hoy día hay probabilidad de un riesgo de restricciones de consumo”.'],
+    /* REVISAR: solo en T13 y Ex-Ante */
+    ['anglo','A las 21:32, una ingeniera de la minera avisa a la SMA de un problema en la planta neutralizadora.']],
+ src:'La Tercera'},
 
-{d:'2026-12-19', date:'19 dic.', t:'El cuarto derrame y la paralización de la mina', spill:4,
- fig:['340 L/s','de solución con metales disueltos hacia el estero San Francisco, según Senapred','derrame'],
- e:[['derrame','A las 00:35, una falla en una bomba y en un muro cortafugas libera solución ácida al San Francisco. Senapred reporta la descarga de madrugada y, según la empresa, la atribuye a una “falla operacional en la Planta de Neutralización”. El agua se tiñe de verde.'],
+{d:'2026-12-19', date:'19 dic.', t:'El cuarto derrame y la paralización de la mina', spill:4, loc:['faena','estero','bocatomas'],
+ fig:['340 L/s','de solución rica en metales disueltos hacia el estero San Francisco, según Senapred y la SMA','derrame'],
+ e:[['derrame','A las 00:30, según la SMA, comienza una descarga de PLS, la solución de lixiviación cargada de metales, desde el muro cut off de la faena. La empresa avisa por WhatsApp. Senapred atribuye el vertido a una “falla operacional en la Planta de Neutralización”. El agua del estero se tiñe de verde.'],
     ['ambiental','La SMA pide paralizar la faena por 30 días: “Es urgente que estas descargas cesen por completo”. El Segundo Tribunal Ambiental autoriza 10 días corridos, salvo las labores para controlar la contingencia. Ibarra: la descarga “aún no está controlada”.'],
-    ['gobierno','El gobierno decreta alerta sanitaria en la Región Metropolitana y el Ministerio de Agricultura, emergencia agrícola. Codina anuncia el cierre de 19 bocatomas de riego.'],
+    ['gobierno','El gobierno decreta alerta sanitaria y el Ministerio de Agricultura, emergencia agrícola. Codina convoca al Cogrid regional y anuncia el cierre de 19 bocatomas de riego.'],
     ['anglo','Acata la paralización y ofrece disculpas. Sobre contener las descargas, Rau admite: “Hasta ahora no lo hemos logrado”.'],
     ['locales','Orrego: “El gobierno ha llegado tarde”. Merino: “Los 10 días no solucionan el problema ambiental que hoy día tenemos”. Alessandri: “El Ministerio de Minería aquí ha estado ausente”.'],
     ['aguas','Asegura que en las tres comunas se puede “seguir tomando el agua potable que llega a sus casas con total tranquilidad”.']],
- src:'La Tercera, Senapred, Ex-Ante'},
+ src:'La Tercera, Senapred, SMA'},
 
-{d:'2026-12-20', date:'20 dic.', t:'“Gravísima”: el gobierno sube a la mina',
+{d:'2026-12-20', date:'20 dic.', t:'“Gravísima”: el gobierno sube a la mina', loc:['faena'],
  fig:['23:51','hora en que, según Anglo American, se detienen las descargas','anglo'],
  e:[['gobierno','El ministro de Minería, Daniel Mas, inspecciona la faena y califica la crisis de “gravísima”: “Salimos preocupados porque vemos poco avance”. Por encargo de Kast, pide que el CEO de Anglo American venga a Chile. Sernageomin fija seis medidas correctivas, cinco con plazo al 22 de diciembre.'],
     ['ambiental','La ministra del Medio Ambiente, Francisca Toledo: “Aquí hay un único responsable, que es Anglo American”. Ibarra califica este episodio como el más grave.'],
     ['locales','41 alcaldes de la Región Metropolitana piden extender la paralización hasta garantizar que no habrá más derrames, revisar los permisos de la faena y un plan de reparación financiado por la compañía.'],
     ['anglo','A las 17:00 informa que las descargas disminuyeron “de manera significativa”. Las autoridades reportan que seguían pasadas las 20:00. A las 23:51, según la empresa, se detienen por completo.']],
- src:'La Tercera'},
+ src:'La Tercera, Anglo American'},
 
-{d:'2026-12-21', date:'21 dic.', t:'Kast pide acciones judiciales',
+{d:'2026-12-21', date:'21 dic.', t:'Kast pide acciones judiciales', loc:['faena','captacion'],
  e:[['gobierno','El Presidente José Antonio Kast encabeza un comité de emergencia ambiental, pide al CDE que “evalúe e interponga todas las acciones judiciales pertinentes” y exige que los máximos ejecutivos de Anglo American viajen a Chile a “responder personalmente por lo ocurrido”. Anuncia una mesa de expertos que liderará el ministro de Minería.'],
     ['anglo','Confirma que desde las 23:51 del domingo no hay descargas al estero San Francisco.'],
-    ['aguas','Abastece a las tres comunas con agua del Maipo y de napas subterráneas. Antes de volver a captar del Mapocho, sus plantas deberán operar 48 horas devolviendo el agua al río para verificar su calidad.'],
+    /* REVISAR: lo de las 48 horas solo está en 24 Horas. El resto está en La Tercera */
+    ['aguas','Abastece a las tres comunas en un 60% con agua del Maipo y en un 40% con fuentes subterráneas. La SISS mide el río cada hora en su bocatoma. Antes de volver a captar del Mapocho, sus plantas deberán operar 48 horas devolviendo el agua al río para verificar su calidad.'],
     ['ambiental','La paralización rige por 10 días corridos y puede renovarse a petición de la SMA. Anglo American tiene 15 días hábiles, ampliables a 22, para responder los cargos.']],
- src:'La Tercera, Anglo American, SMA'}
+ src:'La Tercera, SMA'}
 ];
+
+/* ---------- esquema del río (sin escala) ---------- */
+const MAPS = {
+  h:{w:760, h:170,
+     sf:'M706,32 C 694,58 660,72 610,84',
+     mol:'M752,146 C 704,132 652,106 610,84',
+     mapo:'M610,84 C 548,92 500,86 440,92 S 300,108 200,104 S 60,96 12,100',
+     grad:[610,84,12,100],
+     pts:{faena:[706,26], estero:[662,68], arrayan:[556,90], captacion:[470,89], vitacura:[372,98], bocatomas:[96,100]},
+     pl:{faena:[692,24,'end'], estero:[650,60,'end'], arrayan:[556,110,'middle'], captacion:[460,72,'middle'], vitacura:[372,118,'middle'], bocatomas:[96,120,'middle']},
+     lbl:[['Río Mapocho',200,126,'middle','river'],['Río Molina',748,162,'end','river'],['Lo Barnechea',530,140,'middle',''],['Las Condes',300,146,'middle',''],['Santiago',220,88,'middle','']]},
+  v:{w:340, h:390,
+     sf:'M300,38 C 300,72 272,100 232,120',
+     mol:'M338,206 C 300,186 262,144 232,120',
+     mapo:'M232,120 C 214,150 206,170 196,192 S 170,252 142,282 S 72,342 26,378',
+     grad:[232,120,26,378],
+     pts:{faena:[300,30], estero:[284,82], arrayan:[212,154], captacion:[198,188], vitacura:[166,240], bocatomas:[60,350]},
+     pl:{faena:[286,34,'end'], estero:[272,80,'end'], arrayan:[200,152,'end'], captacion:[186,192,'end'], vitacura:[180,244,'start'], bocatomas:[74,354,'start']},
+     lbl:[['Río Mapocho',128,262,'end','river'],['Río Molina',334,222,'end','river'],['Lo Barnechea',236,198,'start',''],['Las Condes',192,284,'start',''],['Santiago',132,316,'start','']]}
+};
+let gid = 0;
+function mapSVG(layout, on, thumb){
+  const L = MAPS[layout], id = 'rg' + (++gid);
+  const ns = thumb ? ' vector-effect="non-scaling-stroke"' : '';
+  const sw = thumb ? [2.5, 2.5, 1.5] : [3.5, 4, 2];
+  const names = on.map(k => PLACES[k]).join(', ');
+  let s = `<svg viewBox="0 0 ${L.w} ${L.h}" role="img" aria-label="Esquema del recorrido del agua desde la faena Los Bronces hasta el Mapocho${names ? '. Marcados: ' + names : ''}">`;
+  s += `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${L.grad[0]}" y1="${L.grad[1]}" x2="${L.grad[2]}" y2="${L.grad[3]}"><stop offset="0" stop-color="#0E9F94"/><stop offset=".45" stop-color="#0E9F94"/><stop offset="1" stop-color="#C3D5DB"/></linearGradient></defs>`;
+  s += `<path class="m-river" d="${L.mol}" stroke="#C3D5DB" stroke-width="${sw[2]}"${ns}/>`;
+  s += `<path class="m-river" d="${L.mapo}" stroke="url(#${id})" stroke-width="${sw[1]}"${ns}/>`;
+  s += `<path class="m-river" d="${L.sf}" stroke="#0E9F94" stroke-width="${sw[0]}"${ns}/>`;
+  if (!thumb) L.lbl.forEach(([t, x, y, a, c]) => { s += `<text class="m-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`; });
+  Object.entries(L.pts).forEach(([k, [x, y]]) => {
+    const isOn = on.includes(k);
+    const r = thumb ? (isOn ? 15 : 7) : (isOn ? 7 : 4.5);
+    const cls = 'm-pt' + (isOn ? ' on' : '');
+    s += k === 'faena'
+      ? `<rect class="${cls}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"${ns}/>`
+      : `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"${ns}/>`;
+    if (!thumb){
+      const [lx, ly, la] = L.pl[k];
+      s += `<text class="m-t pt${isOn ? ' on' : ''}" x="${lx}" y="${ly}" text-anchor="${la}">${PLACES[k]}</text>`;
+    }
+  });
+  return s + '</svg>';
+}
+const mapNote = 'Esquema sin escala. En turquesa, el estero San Francisco y el tramo del Mapocho por donde bajaron las descargas. Mientras la captación siga suspendida, Lo Barnechea, Vitacura y Las Condes reciben agua del Maipo y de fuentes subterráneas.';
 
 /* ---------- estado ---------- */
 const $ = id => document.getElementById(id);
-const card = $('card'), track = $('track'), marks = $('marks'), axis = $('axis');
+const app = $('app'), card = $('card'), track = $('track'), marks = $('marks'), axis = $('axis');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur = location.hash === '#ultimo' ? EVENTS.length - 1 : 0;
 let filter = 'todo';
 const actorsOf = ev => [...new Set(ev.e.map(x => x[0]))];
 const has = (ev, f) => f === 'todo' || ev.e.some(x => x[0] === f);
 const visible = () => EVENTS.map((_, i) => i).filter(i => has(EVENTS[i], filter));
+const placesOf = ev => (ev.loc || []).map(k => PLACES[k]).join(', ');
 
 /* ---------- filtros ---------- */
 const filters = $('filters');
@@ -360,7 +468,6 @@ const filters = $('filters');
     b.addEventListener('click', () => setFilter(k));
     filters.appendChild(b);
   });
-
 function setFilter(f){
   filter = f;
   filters.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
@@ -373,9 +480,7 @@ function setFilter(f){
 const DAY = 864e5, start = Date.UTC(2026, 10, 25), nDays = 27;
 const byDate = Object.fromEntries(EVENTS.map((ev, i) => [ev.d, i]));
 const iso = t => new Date(t).toISOString().slice(0, 10);
-const cols = ['1fr', '.8fr'].concat(Array(nDays).fill('1fr')).join(' ');
-document.querySelector('.strip').style.setProperty('--cols', cols);
-
+document.querySelector('.strip').style.setProperty('--cols', ['1fr', '.8fr'].concat(Array(nDays).fill('1fr')).join(' '));
 function makeCell(i){
   const ev = EVENTS[i];
   const b = document.createElement('button');
@@ -387,20 +492,15 @@ function makeCell(i){
     d.className = 'dot'; d.dataset.a = a; d.style.setProperty('--c', `var(--${a})`);
     b.appendChild(d);
   });
-  b.addEventListener('click', () => {
-    if (!has(ev, filter)) setFilter('todo');
-    go(i);
-  });
+  b.addEventListener('click', () => { if (!has(ev, filter)) setFilter('todo'); go(i); });
   return b;
 }
 function spacer(cls){ const s = document.createElement('span'); s.className = cls; s.setAttribute('aria-hidden','true'); return s; }
-
 track.appendChild(makeCell(0));
 track.appendChild(spacer('cell gap'));
 marks.appendChild(spacer('')); marks.appendChild(spacer(''));
 for (let k = 0; k < nDays; k++){
-  const key = iso(start + k * DAY);
-  const i = byDate[key];
+  const i = byDate[iso(start + k * DAY)];
   track.appendChild(i !== undefined ? makeCell(i) : spacer('cell'));
   const m = spacer('');
   if (i !== undefined && EVENTS[i].spill) m.textContent = EVENTS[i].spill;
@@ -414,13 +514,19 @@ for (let k = 0; k < nDays; k++){
 
 /* ---------- tarjeta ---------- */
 function render(dir){
-  const ev = EVENTS[cur];
+  const ev = EVENTS[cur], loc = ev.loc || [];
   const fig = ev.fig ? `<div class="fig${filter !== 'todo' && ev.fig[2] !== filter ? ' dim' : ''}" style="--c:var(--${ev.fig[2]})"><b>${ev.fig[0]}</b><span>${ev.fig[1]}</span></div>` : '';
   const items = ev.e.map(([a, txt]) =>
     `<li class="${filter !== 'todo' && a !== filter ? 'dim' : ''}"><span class="who" style="--c:var(--${a})"><i></i>${ACTORS[a].who}</span><p>${txt}</p></li>`).join('');
+  const thumb = loc.length && !ev.map
+    ? `<button class="thumb" data-map aria-label="Ver el recorrido del agua. Marcados: ${placesOf(ev)}">${mapSVG('h', loc, true)}<span>${placesOf(ev)}</span></button>` : '';
+  const wide = $('stage').clientWidth >= 520;
+  const map = ev.map ? `<figure class="map">${mapSVG(wide ? 'h' : 'v', loc, false)}<figcaption>${mapNote}</figcaption></figure>` : '';
   card.innerHTML =
-    `<header class="card-head"><p class="date">${ev.date}</p><h2 class="title">${ev.t}</h2></header>
-     <div class="card-body" tabindex="0">${fig}<ul class="entries">${items}</ul><p class="src">Fuentes: ${ev.src}.</p></div>`;
+    `<header class="card-head"><p class="date">${ev.date}</p><h2 class="title">${ev.t}</h2>${thumb}</header>
+     <div class="card-body" tabindex="0">${map}${fig}<ul class="entries">${items}</ul><p class="src">Fuentes: ${ev.src}.</p></div>`;
+  const tb = card.querySelector('[data-map]');
+  if (tb) tb.addEventListener('click', openMap);
   const body = card.querySelector('.card-body');
   const hint = () => body.classList.toggle('more', body.scrollHeight - body.scrollTop - body.clientHeight > 6);
   body.addEventListener('scroll', hint, {passive:true});
@@ -450,8 +556,18 @@ function step(n){ const v = visible(); go(v[v.indexOf(cur) + n]); }
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 
-/* ---------- índice ---------- */
-const idx = $('index'), list = $('indexList');
+/* ---------- hojas: índice y mapa ---------- */
+const idxSheet = $('indexSheet'), mapSheet = $('mapSheet'), list = $('indexList');
+let opener = null;
+function openSheet(sheet, focusEl){
+  opener = document.activeElement;
+  sheet.hidden = false;
+  (focusEl || sheet.querySelector('[data-close]')).focus();
+}
+function closeSheets(){
+  [idxSheet, mapSheet].forEach(s => s.hidden = true);
+  if (opener && document.body.contains(opener)) opener.focus();
+}
 function openIndex(){
   list.innerHTML = '';
   visible().forEach(i => {
@@ -459,19 +575,25 @@ function openIndex(){
     const li = document.createElement('li');
     const dots = actorsOf(ev).map(a => `<i style="--c:var(--${a})"></i>`).join('');
     li.innerHTML = `<button aria-current="${i === cur}"><span class="d">${ev.date}</span><span class="t">${ev.t}</span><span class="ds">${dots}</span></button>`;
-    li.querySelector('button').addEventListener('click', () => { closeIndex(); go(i); });
+    li.querySelector('button').addEventListener('click', () => { closeSheets(); go(i); });
     list.appendChild(li);
   });
-  idx.hidden = false;
-  (list.querySelector('[aria-current="true"]') || $('closeIndex')).focus();
+  openSheet(idxSheet, list.querySelector('[aria-current="true"]'));
 }
-function closeIndex(){ idx.hidden = true; $('openIndex').focus(); }
+function openMap(){
+  const ev = EVENTS[cur], loc = ev.loc || [];
+  const layout = app.clientWidth >= 560 ? 'h' : 'v';
+  const marked = loc.length ? `<p class="map-note">Marcados, los lugares del ${ev.date}: ${placesOf(ev)}.</p>` : '';
+  $('mapFigure').innerHTML = mapSVG(layout, loc, false) + `<figcaption>${mapNote}</figcaption>${marked}<p class="credits">Fuentes: La Tercera, SMA.</p>`;
+  openSheet(mapSheet);
+}
 $('openIndex').addEventListener('click', openIndex);
-$('closeIndex').addEventListener('click', closeIndex);
+$('openMap').addEventListener('click', openMap);
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
 
 /* ---------- teclado y gestos ---------- */
 document.addEventListener('keydown', e => {
-  if (!idx.hidden){ if (e.key === 'Escape') closeIndex(); return; }
+  if (!idxSheet.hidden || !mapSheet.hidden){ if (e.key === 'Escape') closeSheets(); return; }
   if (e.key === 'ArrowRight') step(1);
   if (e.key === 'ArrowLeft') step(-1);
 });
