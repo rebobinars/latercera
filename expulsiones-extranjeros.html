@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Expulsiones de extranjeros en Chile</title>
-<meta name="claude:search" content="Interactivo en siete tarjetas sobre las expulsiones de extranjeros en Chile en 2025 y 2026. Los puntos se reagrupan por año, tipo de expulsión y período de gobierno; incluye serie desde 2022, salidas voluntarias, fiscalizaciones y una tabla con fuentes. Reproductor con deslizador e índice, pensado para insertarse como gráfico en una nota de prensa.">
+<meta name="claude:search" content="Interactivo en siete tarjetas sobre las expulsiones de extranjeros en Chile en 2025 y 2026. Los puntos se reagrupan por año, tipo de expulsión y período de gobierno; incluye serie desde 2022, salidas voluntarias, fiscalizaciones y la fuente principal. Reproductor con deslizador e índice, pensado para insertarse como gráfico en una nota de prensa.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Claro por defecto (va incrustado en un sitio blanco); oscuro solo si el visor lo pide */
@@ -70,22 +70,11 @@ h1{margin:0 0 6px;font-size:clamp(21px,5.4vw,36px);line-height:1.08;font-weight:
 <div class="pane bars" id="bars" hidden></div>
 
 <style>
-.src{overflow-y:auto;font-size:14px;padding-right:6px}
-.src table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
-.src caption{text-align:left;font-weight:600;padding-bottom:4px}
-.src th,.src td{text-align:right;padding:5px 0;border-bottom:1px solid var(--line);font-weight:400}
-.src th:first-child{text-align:left}
-.src thead th{color:var(--mut)}
-.src p{margin:10px 0 0}
+.src{padding-top:6px}
+.src a{display:block;font-size:clamp(18px,4vw,26px);line-height:1.25;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-wrap:balance}
 </style>
-<div class="pane src" id="src" tabindex="0" hidden>
-<table><caption>Expulsiones materializadas por año</caption>
-<thead><tr><th scope="col">Año</th><th scope="col">Administr.</th><th scope="col">Judiciales</th><th scope="col">Total</th></tr></thead><tbody id="tb"></tbody></table>
-<p><b>Fuente principal.</b> <a target="_blank" rel="noopener" href="https://www.latercera.com/nacional/noticia/expulsiones-de-extranjeros-se-duplican-en-2026-las-administrativas-aumentan-un-1322/">La Tercera</a>, con cifras de la Subsecretaría del Interior elaboradas con datos de la PDI. * Las de 2026 llegan al 28 de diciembre; las de 2025 cubren el año completo.</p>
-<p><b>Años 2022 a 2024.</b> Informe de la PDI <a target="_blank" rel="noopener" href="https://www.ciperchile.cl/wp-content/uploads/ANEXO-1.-INFORME-ESTADI%CC%81STICO-MIGRATORIO-COMPARATIVO-11MAR-11ABR.pdf">publicado por Ciper</a>. Su cifra de 2025 coincide con la de La Tercera.</p>
-<p><b>Cálculos propios.</b> El ritmo semanal divide las expulsiones por los días de cada período: 365 en 2025, 69 hasta el 10 de marzo de 2026 y 293 desde el 11 de marzo. También es propio el cálculo del alza de 50,9% en personas fiscalizadas.</p>
-<p><b>Salidas voluntarias.</b> Es una cifra aproximada que dio el subsecretario Máximo Pavez; la nota no precisa su período.</p>
-<p><b>Puntos.</b> Cada uno representa unas 10 personas, con redondeo.</p>
+<div class="pane src" id="src" hidden>
+<a target="_blank" rel="noopener" href="https://www.latercera.com/nacional/noticia/expulsiones-de-extranjeros-se-duplican-en-2026-las-administrativas-aumentan-un-1322/">Expulsiones de extranjeros se duplican en 2026: las administrativas aumentan un 132,2%</a>
 </div>
 </div>
 <p id="note">Cada punto equivale a unas 10 expulsiones. Fuente: La Tercera, con datos de Interior y PDI.</p>
@@ -133,18 +122,17 @@ const cards=[
  b:[{ids:[0,126],c:'past',v:'1.267',k:'<b>Boric</b><br>todo 2025<br>24 por semana'},{ids:[126,157],c:'past',v:'314',k:'<b>Boric</b><br>inicio de 2026<br>32 por semana'},{ids:[157,385],c:'ink',v:'2.279',k:'<b>Kast</b><br>desde 11 mar.<br>54 por semana'}]},
 {m:'El giro desde 2022',t:'El giro hacia la vía administrativa viene de antes',
  x:'En 2022 casi todas las expulsiones eran judiciales. Las administrativas crecen cada año desde entonces.',
- n:'Toca un año para ver sus cifras. Fuentes: PDI y La Tercera.',p:'line'},
+ n:'Toca un año para ver sus cifras. 2022 a 2024: informe de la PDI.',p:'line'},
 {m:'Las salidas voluntarias',t:'Son muchos más los que salen de forma voluntaria',
  x:'El gobierno cifra en <b>más de 14 mil</b> las salidas voluntarias. El 80% son de ciudadanos venezolanos.',
  n:'Cada punto equivale a unas 10 personas. La nota no precisa el período de las salidas.',foot:42,w:[.24,.72],
  b:[{ids:[126,385],c:'ink',v:'2.593',k:'Expulsiones<br>2026'},{ids:[385,1785],c:'vol',c2:'vol2',cut:1120,v:'Más de 14.000',k:'Salidas voluntarias<br><i class="q" style="background:var(--vol)"></i>Venezolanos <i class="q" style="background:var(--vol2)"></i>Otros'}]},
 {m:'Más fiscalizaciones',t:'También aumentaron los controles a extranjeros',
  x:'El lunes 28 de diciembre hubo un operativo simultáneo en al menos 16 puntos del país.',
- n:'* La nota habla de «más de 2.330». Cada par de barras tiene su propia escala.',p:'bars'},
-{m:'Datos, fuentes y método',t:'Datos, fuentes y método',x:'',n:'',p:'src'}];
+ n:'* La nota habla de «más de 2.330». El alza de 50,9% es cálculo propio. Cada par de barras tiene su escala.',p:'bars'},
+{m:'Fuente principal',t:'Fuente principal',x:'La Tercera',n:'',p:'src'}];
 const st=document.createElement('style');st.textContent='.q{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 4px}';document.head.append(st);
 
-$('tb').innerHTML=serie.map(([y,a,j])=>`<tr><th scope="row">${y}${y==2026?'*':''}</th><td>${f(a)}</td><td>${f(j)}</td><td>${f(a+j)}</td></tr>`).join('');
 $('bars').innerHTML=[['Extranjeros fiscalizados','+50,9%',36205,54636,''],['Operativos','+28%',1826,2330,'*']].map(([h,p,a,b,s])=>
 `<section><h2><span>${h}</span><span>${p}</span></h2><div class="row p"><span>2025</span><div><div style="width:${a/b*100}%"></div></div><b>${f(a)}</b></div><div class="row"><span>2026</span><div><div></div></div><b>${f(b)}${s}</b></div></section>`).join('');
 
