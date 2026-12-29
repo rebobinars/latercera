@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expulsiones de extranjeros en Chile</title>
+<meta name="claude:search" content="Interactivo en siete tarjetas sobre las expulsiones de extranjeros en Chile en 2025 y 2026. Los puntos se reagrupan por año, tipo de expulsión y período de gobierno; incluye serie desde 2022, salidas voluntarias, fiscalizaciones y una tabla con fuentes. Reproductor con deslizador e índice, pensado para insertarse como gráfico en una nota de prensa.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Claro por defecto (va incrustado en un sitio blanco); oscuro solo si el visor lo pide */
+:root{color-scheme:light;--bg:#fff;--ink:#14171f;--mut:#565d6b;--line:#d9dce3;--past:#9ba2b0;--adm:#2456c9;--jud:#d9730d;--vol:#008f80;--vol2:#8fcfc6}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14171f;--ink:#f1f3f7;--mut:#b0b7c5;--line:#373d4b;--past:#6d7586;--adm:#5b8af5;--jud:#d97b1f;--vol:#1fa394;--vol2:#2c5f5b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Archivo,"Helvetica Neue",Arial,sans-serif;min-height:100svh;display:grid;place-items:center;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--adm);outline-offset:2px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.player{width:100%;max-width:720px;height:100svh;min-height:430px;max-height:760px;display:flex;flex-direction:column;padding:14px 16px 8px;position:relative;touch-action:pan-y}
+h1{margin:0 0 6px;font-size:clamp(21px,5.4vw,36px);line-height:1.08;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+#txt{margin:0;color:var(--mut);font-size:clamp(14px,2.5vw,17px);max-width:62ch}
+#txt b{color:var(--ink);font-weight:600}
+.plot{flex:1;position:relative;margin-top:8px;min-height:0}
+.plot canvas,.plot svg,.pane{position:absolute;inset:0;width:100%;height:100%}
+#lab div{position:absolute;text-align:center;line-height:1.2;white-space:nowrap}
+#lab .v{font-weight:700;font-size:clamp(17px,4.4vw,28px)}
+#lab .k{font-size:clamp(13px,2.2vw,15px);color:var(--mut)}
+#lab .k b{color:var(--ink);font-weight:600}
+#lab .g{border-top:1px solid var(--line);padding-top:4px}
+#note{margin:4px 0 0;font-size:13px;color:var(--mut);line-height:1.3}
+</style>
+<main class="player" id="player" aria-roledescription="carrusel" aria-label="Expulsiones de extranjeros en Chile">
+<div aria-live="polite">
+<h1 id="ttl">Las expulsiones de extranjeros se duplicaron en 2026</h1>
+<p id="txt">Pasaron de <b>1.267</b> en todo 2025 a <b>2.593</b> hasta el 28 de diciembre: un alza de 104,7%.</p>
+</div>
+<div class="plot" id="plot">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="pane" id="lab"></div>
+
+<style>
+.line{display:flex;flex-direction:column}
+.read{display:flex;flex-wrap:wrap;gap:0 14px;font-size:clamp(13px,2.3vw,16px);font-variant-numeric:tabular-nums}
+.read i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.line .box{flex:1;position:relative}
+.line svg text{font-size:13px;fill:var(--mut)}
+.line svg .on{fill:var(--ink);font-weight:700}
+.line svg rect{cursor:pointer}
+</style>
+<div class="pane line" id="line" hidden>
+<div class="read" id="read" aria-live="polite"></div>
+<div class="box"><svg id="svg" role="group" aria-label="Expulsiones administrativas y judiciales por año, 2022 a 2026"></svg></div>
+</div>
+
+<style>
+.bars{display:flex;flex-direction:column;justify-content:space-evenly}
+.bars h2{margin:0 0 6px;font-size:clamp(15px,2.8vw,19px);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.row span:first-child{color:var(--mut)}
+.row div div{height:clamp(20px,4.5vw,32px);border-radius:0 4px 4px 0;background:var(--ink);transform-origin:left;animation:gr .6s ease-out}
+.row.p div div{background:var(--past)}
+.row b{font-size:clamp(15px,3vw,21px);min-width:4.2em;text-align:right}
+@keyframes gr{from{transform:scaleX(0)}}
+</style>
+<div class="pane bars" id="bars" hidden></div>
+
+<style>
+.src{overflow-y:auto;font-size:14px;padding-right:6px}
+.src table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.src caption{text-align:left;font-weight:600;padding-bottom:4px}
+.src th,.src td{text-align:right;padding:5px 0;border-bottom:1px solid var(--line);font-weight:400}
+.src th:first-child{text-align:left}
+.src thead th{color:var(--mut)}
+.src p{margin:10px 0 0}
+</style>
+<div class="pane src" id="src" tabindex="0" hidden>
+<table><caption>Expulsiones materializadas por año</caption>
+<thead><tr><th scope="col">Año</th><th scope="col">Administr.</th><th scope="col">Judiciales</th><th scope="col">Total</th></tr></thead><tbody id="tb"></tbody></table>
+<p><b>Fuente principal.</b> <a target="_blank" rel="noopener" href="https://www.latercera.com/nacional/noticia/expulsiones-de-extranjeros-se-duplican-en-2026-las-administrativas-aumentan-un-1322/">La Tercera</a>, con cifras de la Subsecretaría del Interior elaboradas con datos de la PDI. * Las de 2026 llegan al 28 de diciembre; las de 2025 cubren el año completo.</p>
+<p><b>Años 2022 a 2024.</b> Informe de la PDI <a target="_blank" rel="noopener" href="https://www.ciperchile.cl/wp-content/uploads/ANEXO-1.-INFORME-ESTADI%CC%81STICO-MIGRATORIO-COMPARATIVO-11MAR-11ABR.pdf">publicado por Ciper</a>. Su cifra de 2025 coincide con la de La Tercera.</p>
+<p><b>Cálculos propios.</b> El ritmo semanal divide las expulsiones por los días de cada período: 365 en 2025, 69 hasta el 10 de marzo de 2026 y 293 desde el 11 de marzo. También es propio el cálculo del alza de 50,9% en personas fiscalizadas.</p>
+<p><b>Salidas voluntarias.</b> Es una cifra aproximada que dio el subsecretario Máximo Pavez; la nota no precisa su período.</p>
+<p><b>Puntos.</b> Cada uno representa unas 10 personas, con redondeo.</p>
+</div>
+</div>
+<p id="note">Cada punto equivale a unas 10 expulsiones. Fuente: La Tercera, con datos de Interior y PDI.</p>
+
+<style>
+nav{display:flex;align-items:center;gap:4px;margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
+nav button{height:44px;min-width:44px;border:0;background:none;cursor:pointer;border-radius:6px;display:grid;place-items:center;padding:0 6px;font-weight:600}
+nav button:hover{background:var(--line)}nav button:disabled{opacity:.3;cursor:default;background:none}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav input{flex:1;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+#cnt{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;min-width:26px;text-align:right}
+#idx{position:absolute;inset:0 0 57px;background:var(--bg);padding:14px 16px;overflow-y:auto;z-index:2}
+#idx h2{margin:0 0 6px;font-size:21px}
+#idx button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;padding:6px 0;font-size:15px;line-height:1.25}
+#idx button[aria-current=true]{font-weight:700}
+#idx button:hover{text-decoration:underline}
+</style>
+<div id="idx" hidden><h2>Índice</h2><div id="il"></div></div>
+<nav aria-label="Navegación de tarjetas">
+<button id="ib" aria-expanded="false" aria-controls="idx" aria-label="Índice"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+<button id="pv" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<input id="rg" type="range" min="0" max="6" step="1" value="0" aria-label="Tarjeta">
+<button id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<span id="cnt">1/7</span>
+</nav>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), f=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const serie=[[2022,31,1039],[2023,339,607],[2024,690,410],[2025,1014,253],[2026,2355,238]];
+// Bloques de puntos: n = puntos, c = color, v = cifra, k = rótulo
+const cards=[
+{m:'Las expulsiones se duplicaron',t:'Las expulsiones de extranjeros se duplicaron en 2026',
+ x:'Pasaron de <b>1.267</b> en todo 2025 a <b>2.593</b> hasta el 28 de diciembre: un alza de 104,7%.',
+ n:'Cada punto equivale a unas 10 expulsiones. Fuente: La Tercera, con datos de Interior y PDI.',foot:24,
+ b:[{ids:[0,126],c:'past',v:'1.267',k:'2025'},{ids:[126,385],c:'ink',v:'2.593',k:'2026'}]},
+{m:'El alza vino de las administrativas',t:'Todo el aumento vino de las administrativas',
+ x:'Las dicta la autoridad migratoria. Las judiciales, que ordena un tribunal penal, bajaron levemente.',
+ n:'Las administrativas son el 90,8% del total de 2026; en 2025 eran el 80%.',foot:66,
+ b:[{ids:[0,101],c:'adm',v:'1.014',k:'2025'},{ids:[126,361],c:'adm',v:'2.355',k:'2026'},{ids:[101,126],c:'jud',v:'253',k:'2025'},{ids:[361,385],c:'jud',v:'238',k:'2026'}],
+ g:['<b>Administrativas</b><br>+132,2%','<b>Judiciales</b><br>−5,9%']},
+{m:'Antes y después del 11 de marzo',t:'El gobierno de Kast ya superó todo 2025',
+ x:'Suma <b>2.279</b> expulsiones desde el 11 de marzo, 79,9% más que las de todo el año anterior.',
+ n:'Ritmo semanal: cálculo propio según los días de cada período.',foot:62,
+ b:[{ids:[0,126],c:'past',v:'1.267',k:'<b>Boric</b><br>todo 2025<br>24 por semana'},{ids:[126,157],c:'past',v:'314',k:'<b>Boric</b><br>inicio de 2026<br>32 por semana'},{ids:[157,385],c:'ink',v:'2.279',k:'<b>Kast</b><br>desde 11 mar.<br>54 por semana'}]},
+{m:'El giro desde 2022',t:'El giro hacia la vía administrativa viene de antes',
+ x:'En 2022 casi todas las expulsiones eran judiciales. Las administrativas crecen cada año desde entonces.',
+ n:'Toca un año para ver sus cifras. Fuentes: PDI y La Tercera.',p:'line'},
+{m:'Las salidas voluntarias',t:'Son muchos más los que salen de forma voluntaria',
+ x:'El gobierno cifra en <b>más de 14 mil</b> las salidas voluntarias. El 80% son de ciudadanos venezolanos.',
+ n:'Cada punto equivale a unas 10 personas. La nota no precisa el período de las salidas.',foot:42,w:[.24,.72],
+ b:[{ids:[126,385],c:'ink',v:'2.593',k:'Expulsiones<br>2026'},{ids:[385,1785],c:'vol',c2:'vol2',cut:1120,v:'Más de 14.000',k:'Salidas voluntarias<br><i class="q" style="background:var(--vol)"></i>Venezolanos <i class="q" style="background:var(--vol2)"></i>Otros'}]},
+{m:'Más fiscalizaciones',t:'También aumentaron los controles a extranjeros',
+ x:'El lunes 28 de diciembre hubo un operativo simultáneo en al menos 16 puntos del país.',
+ n:'* La nota habla de «más de 2.330». Cada par de barras tiene su propia escala.',p:'bars'},
+{m:'Datos, fuentes y método',t:'Datos, fuentes y método',x:'',n:'',p:'src'}];
+const st=document.createElement('style');st.textContent='.q{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 4px}';document.head.append(st);
+
+$('tb').innerHTML=serie.map(([y,a,j])=>`<tr><th scope="row">${y}${y==2026?'*':''}</th><td>${f(a)}</td><td>${f(j)}</td><td>${f(a+j)}</td></tr>`).join('');
+$('bars').innerHTML=[['Extranjeros fiscalizados','+50,9%',36205,54636,''],['Operativos','+28%',1826,2330,'*']].map(([h,p,a,b,s])=>
+`<section><h2><span>${h}</span><span>${p}</span></h2><div class="row p"><span>2025</span><div><div style="width:${a/b*100}%"></div></div><b>${f(a)}</b></div><div class="row"><span>2026</span><div><div></div></div><b>${f(b)}${s}</b></div></section>`).join('');
+
+/* Puntos */
+const N=1785,P=Array.from({length:N},()=>({x:0,y:0,r:0,a:0,c:[0,0,0]})),cv=$('cv'),cx=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let cur=0,raf=0,W=0,H=0,first=true,yr=4;
+const rgb=n=>{const h=getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim().replace(/^#(.)(.)(.)$/,'#$1$1$2$2$3$3');return[1,3,5].map(i=>parseInt(h.substr(i,2),16))};
+function layout(c){
+  const T=P.map(p=>({x:p.x,y:p.y,r:p.r,a:0,c:p.c}));
+  if(!c.b){$('lab').innerHTML='';return T}
+  const top=Math.min(36,Math.max(26,W*.075)),gap=W*.04,k=c.b.length;
+  const ws=c.b.map((_,i)=>c.w?W*c.w[i]:(W-gap*(k-1))/k),h=H-c.foot-top;
+  let p=22;
+  while(p>2&&c.b.some((b,i)=>Math.ceil((b.ids[1]-b.ids[0])/Math.max(1,Math.floor(ws[i]/p)))*p>h))p-=.1;
+  let x=0,html='';const xs=[];
+  c.b.forEach((b,i)=>{
+    const n=b.ids[1]-b.ids[0],cols=Math.max(1,Math.floor(ws[i]/p)),x0=x+(ws[i]-cols*p)/2,base=H-c.foot,A=rgb(b.c),B=b.c2&&rgb(b.c2);
+    for(let j=0;j<n;j++)T[b.ids[0]+j]={x:x0+(j%cols+.5)*p,y:base-(Math.floor(j/cols)+.5)*p,r:p*.4,a:1,c:B&&j>=b.cut?B:A};
+    const y=base-Math.ceil(n/cols)*p;
+    html+=`<div class="v" style="left:${x}px;width:${ws[i]}px;bottom:${H-y+2}px">${b.v}</div><div class="k" style="left:${x}px;width:${ws[i]}px;top:${base+4}px">${b.k}</div>`;
+    xs.push(x);x+=ws[i]+gap});
+  (c.g||[]).forEach((g,i)=>html+=`<div class="k g" style="left:${xs[i*2]}px;width:${ws[0]*2+gap}px;top:${H-c.foot+24}px">${g}</div>`);
+  $('lab').innerHTML=html;return T}
+function paint(){cx.clearRect(0,0,W,H);for(const p of P)if(p.a>.01){cx.globalAlpha=p.a;cx.fillStyle=`rgb(${p.c.map(Math.round)})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}}
+function move(jump){
+  cancelAnimationFrame(raf);const T=layout(cards[cur]);
+  P.forEach((p,i)=>{if(p.a<.01&&T[i].a){p.x=T[i].x;p.y=T[i].y;p.r=T[i].r;p.c=T[i].c}});
+  if(jump||calm.matches){P.forEach((p,i)=>Object.assign(p,T[i]));return paint()}
+  const S=P.map(p=>({...p})),t0=performance.now();
+  (function step(t){let on=false;
+    P.forEach((p,i)=>{const s=S[i],e=T[i],q=Math.min(1,Math.max(0,(t-t0-(i%60)*4)/650)),u=1-(1-q)**3;if(q<1)on=true;
+      p.x=s.x+(e.x-s.x)*u;p.y=s.y+(e.y-s.y)*u;p.r=s.r+(e.r-s.r)*u;p.a=s.a+(e.a-s.a)*u;p.c=s.c.map((v,k)=>v+(e.c[k]-v)*u)});
+    paint();if(on)raf=requestAnimationFrame(step)})(t0)}
+
+/* Líneas */
+function line(){
+  const s=$('svg'),w=s.clientWidth,h=s.clientHeight;if(!w||!h)return;
+  const L=38,R=16,T=12,B=26,X=i=>L+(w-L-R)*i/4,Y=v=>h-B-(h-T-B)*v/2500;
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let o='';
+  for(const v of [0,1000,2000])o+=`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${f(v)}</text>`;
+  o+=`<line x1="${X(yr)}" x2="${X(yr)}" y1="${T}" y2="${h-B}" stroke="var(--past)"/>`;
+  [[2,'jud'],[1,'adm']].forEach(([k,c])=>{
+    o+=`<polyline fill="none" stroke="var(--${c})" stroke-width="2.5" stroke-linejoin="round" points="${serie.map((d,i)=>X(i)+','+Y(d[k])).join(' ')}"/>`;
+    serie.forEach((d,i)=>o+=`<circle cx="${X(i)}" cy="${Y(d[k])}" r="${i==yr?6:4}" fill="var(--${c})" stroke="var(--bg)" stroke-width="2"/>`)});
+  serie.forEach((d,i)=>o+=`<text class="${i==yr?'on':''}" x="${X(i)}" y="${h-7}" text-anchor="middle">${d[0]}</text>`);
+  const g=(w-L-R)/4;
+  serie.forEach((d,i)=>o+=`<rect data-i="${i}" x="${X(i)-g/2}" y="0" width="${g}" height="${h}" fill="transparent" tabindex="0" role="button" aria-label="${d[0]}: ${f(d[1])} administrativas, ${f(d[2])} judiciales"/>`);
+  s.innerHTML=o;
+  const d=serie[yr];
+  $('read').innerHTML=`<b>${d[0]}</b><span><i style="background:var(--adm)"></i>Administrativas <b>${f(d[1])}</b></span><span><i style="background:var(--jud)"></i>Judiciales <b>${f(d[2])}</b></span>`}
+const pick=(e,focus)=>{const i=e.target.dataset?.i;if(i!=null&&+i!==yr){yr=+i;line();if(focus)$('svg').querySelector(`[data-i="${i}"]`).focus()}};
+$('svg').addEventListener('pointerover',e=>pick(e));
+$('svg').addEventListener('click',e=>pick(e));
+$('svg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e,true)}});
+
+/* Navegación */
+$('il').innerHTML=cards.map((c,i)=>`<button data-c="${i}">${c.m}</button>`).join('');
+const index=o=>{$('idx').hidden=!o;$('ib').setAttribute('aria-expanded',o)};
+function measure(){const r=$('plot').getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function go(i){
+  i=Math.max(0,Math.min(6,i));index(false);if(i===cur&&!first)return;cur=i;const c=cards[i];
+  $('ttl').textContent=c.t;$('txt').innerHTML=c.x;$('note').textContent=c.n;
+  for(const p of ['line','bars','src'])$(p).hidden=c.p!==p;
+  $('rg').value=i;$('rg').setAttribute('aria-valuetext',c.m);$('cnt').textContent=i+1+'/7';
+  $('pv').disabled=!i;$('nx').disabled=i===6;
+  document.querySelectorAll('#il button').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  measure();move(first);first=false;if(c.p==='line')line()}
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
+$('rg').oninput=e=>go(+e.target.value);
+$('ib').onclick=()=>index($('idx').hidden);
+$('il').onclick=e=>{const c=e.target.dataset.c;if(c!=null)go(+c)};
+addEventListener('keydown',e=>{if(e.key==='Escape')index(false);if(e.target.id==='rg')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null,sy=0;
+$('player').addEventListener('touchstart',e=>{sx=e.target.closest('nav,#idx')?null:e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('player').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
+go(0);
+const redraw=()=>{measure();move(true);if(cards[cur].p==='line')line()};
+const ro=new ResizeObserver(()=>{const r=$('plot').getBoundingClientRect();if(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1)redraw()});ro.observe($('plot'));
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
