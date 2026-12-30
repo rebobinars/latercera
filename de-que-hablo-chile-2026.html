@@ -24,11 +24,13 @@ ul{list-style:none}
 
 h1{font-size:31px;line-height:1.05;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
 .dek{margin-top:5px;color:var(--mut);font-size:14.5px;line-height:1.35}
+.dek a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.dek a:hover{color:var(--red)}
 
 #wave{position:absolute;left:0;top:0;width:100%;pointer-events:none}
 
 /* Línea del año */
-.chart{flex:1 1 200px;min-height:160px;max-height:330px;margin-top:8px;position:relative;touch-action:pan-y;cursor:pointer}
+.chart{flex:1 1 200px;min-height:142px;max-height:330px;margin-top:8px;position:relative;touch-action:pan-y;cursor:pointer}
 .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .bar{fill:var(--ink)}
 .bar.on{fill:var(--red)}
@@ -107,7 +109,7 @@ nav input{flex:1;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
 <main class="player" id="player">
   <header>
     <h1>De qué habló Chile en 2026 y qué escribimos sobre eso</h1>
-    <p class="dek">Estos fueron los temas que más hablaron los chilenos en redes sociales durante 2026, según un informe de Gente Social Research. Hacia arriba, los días de mayor conversación en X. Hacia abajo, la fecha de cada columna o nota publicada en La Tercera.</p>
+    <p class="dek">Estos fueron algunos de los hitos que generaron mayor conversación en X en Chile durante 2026, según “La Gente Habla / Especial Wrapped 2026”, un estudio de <a href="https://somosgente.cl/" target="_blank" rel="noopener">Gente Social Research</a> que analizó seis plataformas digitales. Hacia arriba, los días de mayor conversación en X. Hacia abajo, la fecha de cada columna o nota publicada en La Tercera.</p>
   </header>
   <div class="chart" id="chart"><svg id="svg" role="img" aria-label="Línea del año 2026 con 18 peaks de conversación en X y la fecha de publicación de las lecturas asociadas"></svg></div>
   <section class="card" id="card" aria-live="polite">
@@ -119,7 +121,7 @@ nav input{flex:1;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
     </div>
     <ul class="reads" id="reads"></ul>
   </section>
-  <p class="src">Fuente: La Gente Habló 2026. El peak puede no coincidir con el día del hecho. Las ondas son ilustrativas.</p>
+  <p class="src">Fuente: Gente Social Research. El peak puede no coincidir con el día del hecho. Las ondas son ilustrativas.</p>
   <div id="idx" hidden><h2>Índice</h2><div id="il"></div></div>
   <nav aria-label="Navegación de temas">
     <button id="ib" aria-expanded="false" aria-controls="idx" aria-label="Índice"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
