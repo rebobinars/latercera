@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De qué habló Chile en 2026 y qué escribimos sobre eso</title>
+<meta name="description" content="Los temas que más se conversaron en redes en Chile durante 2026, junto a las columnas y notas que los abordaron.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f8f9;--ink:#111;--mut:#505050;--line:#d2d2d4;--soft:#7c7c80;--red:#dc2716}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{position:relative;background:radial-gradient(circle at 1px 1px,rgba(20,23,31,.13) 1px,transparent 1.2px) 0 0/16px 16px,radial-gradient(60% 75% at 4% 0,rgba(1,62,202,.17),transparent 70%),radial-gradient(55% 70% at 100% 100%,rgba(220,39,22,.2),transparent 72%),radial-gradient(38% 45% at 88% 4%,rgba(220,39,22,.1),transparent 72%),var(--bg);color:var(--ink);font:15px/1.4 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.player{position:relative;display:flex;flex-direction:column;height:100svh;min-height:600px;max-height:820px;max-width:1240px;margin:0 auto;padding:14px 20px 8px}
+
+h1{font-size:31px;line-height:1.05;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.dek{margin-top:5px;color:var(--mut);font-size:15px}
+
+#wave{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+
+/* Línea del año */
+.chart{flex:1 1 200px;min-height:180px;max-height:330px;margin-top:8px;position:relative;touch-action:pan-y;cursor:pointer}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bar{fill:var(--ink)}
+.bar.on{fill:var(--red)}
+.base{stroke:var(--ink);stroke-width:1.5}
+.base.on{stroke:var(--red);stroke-width:4}
+.dot{fill:var(--soft)}
+.dot.on{fill:var(--red)}
+.arc{fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:0;animation:draw .45s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}}
+.chart text{font-size:13px;fill:var(--mut)}
+.chart .lb{fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.chart .lb.on{fill:var(--red);font-weight:700}
+
+/* Ficha */
+.card{flex:0 0 auto;height:249px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.what .when{color:var(--red);font-weight:600;font-size:15px}
+.what h2{font-size:26px;line-height:1.08;font-weight:700;letter-spacing:-.01em;margin-top:2px;text-wrap:balance}
+.what .num{margin-top:8px;color:var(--mut);font-size:15px}
+.what .num b{color:var(--ink);font-size:24px;font-weight:700;font-stretch:88%;font-variant-numeric:tabular-nums;margin-right:3px}
+.what .ctx{margin-top:7px;max-width:44ch}
+.reads{overflow-y:auto;overscroll-behavior:auto;align-self:stretch}
+.reads li+li{border-top:1px solid var(--line)}
+.reads a{display:block;padding:8px 4px 9px 0}
+.reads li:first-child a{padding-top:0}
+.reads h3{font-size:18px;line-height:1.2;font-weight:600;text-wrap:pretty}
+.reads a:hover h3,.reads a:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.reads p{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:14px;margin-top:2px}
+.reads p span:last-child{white-space:nowrap}
+.src{font-size:12.5px;line-height:1.35;color:var(--mut);margin-top:6px}
+
+.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
+
+/* Navegación */
+nav{display:flex;align-items:center;gap:4px;margin-top:6px;border-top:1px solid var(--line);padding-top:4px}
+nav button{height:44px;min-width:44px;border:0;background:none;cursor:pointer;border-radius:6px;display:grid;place-items:center;padding:0 6px}
+nav button:hover{background:rgba(20,23,31,.1)}
+nav button:disabled{opacity:.3;cursor:default;background:none}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav input{flex:1;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+#cnt{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;min-width:38px;text-align:right}
+#idx{position:absolute;inset:0 0 58px;background:var(--bg);padding:14px 20px;overflow-y:auto;z-index:2}
+#idx h2{font-size:22px;margin-bottom:6px}
+#il{columns:2;column-gap:32px}
+#il button{display:flex;gap:12px;align-items:baseline;width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;padding:9px 0;font-size:16px;line-height:1.25;break-inside:avoid}
+#il span{flex:0 0 62px;color:var(--mut);font-size:14px}
+#il button[aria-current=true]{font-weight:700}
+#il button[aria-current=true] span{color:var(--red)}
+#il button:hover b,#il button:hover{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:899px){h1{font-size:25px}.chart{min-height:165px}.card{gap:20px}.what h2{font-size:22px}.what .num b{font-size:21px}}
+@media (max-width:699px){
+  .player{padding:10px 14px 6px;min-height:600px;max-height:900px}
+  h1{font-size:23px}
+  .dek{font-size:14px;line-height:1.3;margin-top:4px}
+  .chart{flex:0 0 150px;min-height:0;margin-top:6px}
+  .chart text{font-size:12px}
+  .card{flex:1 1 0;height:auto;display:block;overflow-y:auto;padding-top:9px;margin-top:6px}
+  .what .when{font-size:14px}
+  .what h2{font-size:22px}
+  .what .num{margin-top:3px}
+  .what .num b{font-size:20px}
+  .what .ctx{margin-top:4px;max-width:none}
+  .reads{overflow:visible;margin-top:10px;border-top:1px solid var(--ink)}
+  .reads li:first-child a{padding-top:9px}
+  .reads h3{font-size:17px}
+  .src{font-size:11.5px;line-height:1.3;margin-top:5px}
+  nav{margin-top:4px}
+  #idx{padding:12px 14px;inset:0 0 54px}
+  #il{columns:1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="wave" aria-hidden="true"></canvas>
+<main class="player" id="player">
+  <header>
+    <h1>De qué habló Chile en 2026 y qué escribimos sobre eso</h1>
+    <p class="dek">Hacia arriba, los días de mayor conversación en X. Hacia abajo, la fecha de cada columna o nota.</p>
+  </header>
+  <div class="chart" id="chart"><svg id="svg" role="img" aria-label="Línea del año 2026 con 18 peaks de conversación en X y la fecha de publicación de las lecturas asociadas"></svg></div>
+  <section class="card" id="card" aria-live="polite">
+    <div class="what">
+      <p class="when" id="when"></p>
+      <h2 id="ttl"></h2>
+      <p class="num" id="num"></p>
+      <p class="ctx" id="ctx"></p>
+    </div>
+    <ul class="reads" id="reads"></ul>
+  </section>
+  <p class="src">Fuente: La Gente Habló 2026, de Gente Social Research. El peak puede no coincidir con el día del hecho. Las ondas son ilustrativas.</p>
+  <div id="idx" hidden><h2>Índice</h2><div id="il"></div></div>
+  <nav aria-label="Navegación de temas">
+    <button id="ib" aria-expanded="false" aria-controls="idx" aria-label="Índice"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <button id="pv" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <input id="rg" type="range" min="0" step="1" value="0" aria-label="Tema">
+    <button id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span id="cnt"></span>
+  </nav>
+</main>
+<script>
+{
+/* ---------- CONTENIDO ----------
+   d: día del peak [mes, día] · v: posts (altura de la barra) · n: cifra visible · u: unidad
+   r: lecturas [título, autor o medio, tipo, [mes, día], fecha visible, enlace] */
+const O='https://www.latercera.com/opinion/noticia/',C='https://www.latercera.com/culto/noticia/',D='https://www.latercera.com/el-deportivo/noticia/',Q='https://www.lacuarta.com/espectaculos/noticia/';
+const T=[
+{d:[1,3],v:36384,n:'36.384',t:'Captura de Nicolás Maduro',s:'Maduro',x:'Fuerzas de Estados Unidos detuvieron al gobernante venezolano en Caracas durante la madrugada.',r:[
+ ['Intervención militar','Max Colodro','Columna',[1,3],'3 ene',O+'intervencion-militar/'],
+ ['Captura de Maduro','Alfredo Jocelyn-Holt','Columna',[1,16],'16 ene',O+'captura-de-maduro/']]},
+{d:[1,18],v:3235,n:'3.235',t:'Incendios forestales',s:'Incendios',x:'La emergencia en Biobío y Ñuble dejó 21 fallecidos y más de 20 mil damnificados en enero.',r:[
+ ['Advertencias ignoradas, consecuencias repetidas','Michel De L’Herbe','Columna',[1,30],'30 ene',O+'advertencias-ignoradas-consecuencias-repetidas/']]},
+{d:[2,25],v:33835,n:'33.835',t:'Festival de Viña',s:'Viña',x:'Esa noche, la rutina de Asskha Sumathra terminó con un corte abrupto y pifias a los animadores.',r:[
+ ['El Festival de Viña necesita otro premio','Francisco Aravena','Columna',[2,28],'28 feb',C+'el-festival-de-vina-necesita-otro-premio/'],
+ ['Qué fue lo más y lo menos visto de Viña 2026','Vicente Fontecilla','Nota',[3,2],'2 mar',C+'que-fue-lo-mas-y-lo-menos-visto-de-vina-2026-la-gloria-del-pastor-rocha-y-matteo-bocelli-golpeado-por-el-horario/']]},
+{d:[3,3],v:18470,n:'18.470',t:'Quiebre entre Boric y Kast por el cable chino',s:'Cable chino',x:'Kast puso fin a las reuniones de traspaso tras la disputa por la información sobre el proyecto submarino.',r:[
+ ['Maldito cable','Ascanio Cavallo','Columna',[2,28],'28 feb',O+'maldito-cable/'],
+ ['Pelando el cable','Paula Escobar','Columna',[2,28],'28 feb',O+'pelando-el-cable/']]},
+{d:[3,11],v:13134,n:'13.134',t:'Cambio de mando',s:'Cambio de mando',x:'José Antonio Kast asumió la Presidencia en reemplazo de Gabriel Boric.',r:[
+ ['El contraste del poder','Cristián Valdivieso','Columna',[3,6],'6 mar',O+'el-contraste-del-poder/'],
+ ['Kast y Portales','Josefina Araos','Columna',[3,15],'Marzo',O+'kast-y-portales/']]},
+{d:[3,24],v:17489,n:'17.489',u:'posts sobre Kast',t:'El alza de las bencinas',s:'Bencinas',x:'El gobierno decidió traspasar de una vez a los consumidores buena parte del alza del petróleo.',r:[
+ ['La verdadera emergencia','Daniel Matamala','Columna',[3,21],'21 mar',O+'la-verdadera-emergencia/'],
+ ['Las “farras” se pagan y siempre las paga usted','Magdalena Merbilháa','Columna',[3,26],'26 mar',O+'las-farras-se-pagan-y-siempre-la-paga-usted/'],
+ ['La posverdad del “bencinazo”','Matías Acevedo','Columna',[12,26],'26 dic',O+'la-posverdad-del-bencinazo/']]},
+{d:[5,20],v:6400,n:'6,4 mil',t:'Salida de Mara Sedini',s:'Mara Sedini',x:'La vocera dejó el gabinete a los 69 días, junto a la ministra de Seguridad, Trinidad Steinert.',r:[
+ ['Cambiar ministros no basta','Juan Cristóbal Portales','Columna',[5,20],'Mayo',O+'cambiar-ministros-no-basta/'],
+ ['La tercera dimensión','Ascanio Cavallo','Columna',[5,24],'24 may',O+'la-tercera-dimension/']]},
+{d:[6,1],v:7900,n:'7,9 mil',t:'Primera Cuenta Pública de Kast',s:'Cuenta Pública',x:'El Presidente habló durante dos horas y media.',r:[
+ ['Kast y el Estado social de deberes','Pablo Ortúzar','Columna',[6,1],'1 jun',O+'kast-y-el-estado-social-de-deberes/'],
+ ['¿Qué interpretar de la Cuenta Pública?','Paula Walker','Columna',[6,3],'3 jun',O+'que-interpretar-de-la-cuenta-publica/']]},
+{d:[7,3],v:7788,n:'7.788',t:'BTS y el Estadio Nacional',s:'BTS',x:'El IND no autorizó los tres conciertos en el recinto. El 21 de julio, el gobierno dio luz verde.',r:[
+ ['BTS ARMY: la lucha por el Estadio Nacional de las verdaderas guerreras K-pop','Culto','Nota',[7,12],'Julio',C+'bts-army-la-lucha-por-el-estadio-nacional-de-las-verdaderas-guerreras-k-pop/'],
+ ['Devoción y unión por BTS: el fenómeno de las ARMY en Chile','Sofía Álvarez','Nota',[10,17],'17 oct',C+'devocion-y-union-por-bts-el-fenomeno-de-las-army-en-chile/']]},
+{d:[10,9],v:5571,n:'5.571',t:'Temporal y aluviones',s:'Aluviones',x:'En la Región Metropolitana cayeron 100 milímetros en tres días y un aluvión golpeó Las Condes.',r:[
+ ['Premonición','Pablo Allard','Columna',[10,11],'11 oct',O+'premonicion/'],
+ ['El niño que nadie quiso ver','Paula Escobar','Columna',[10,17],'17 oct',O+'el-nino-que-nadie-quiso-ver/']]},
+{d:[10,26],v:19626,n:'19.626',t:'Triunfo de Lula en Brasil',s:'Lula',x:'Venció a Flávio Bolsonaro en la segunda vuelta del 25 de octubre y obtuvo su cuarto mandato.',r:[
+ ['Arrancó la campaña electoral en Brasil: Lula es favorito, pero no un vencedor seguro','Daniel Zovatto','Columna',[8,18],'Agosto',O+'arranco-la-campana-electoral-en-brasil-lula-es-favorito-pero-no-un-vencedor-seguro/'],
+ ['Los desafíos de la cuarta presidencia de Lula','La Tercera','Editorial',[10,27],'Octubre','https://www.latercera.com/editorial/noticia/los-desafios-de-la-cuarta-presidencia-de-lula/']]},
+{d:[11,12],v:7400,n:'7,4 mil',t:'Paro de camioneros',s:'Camioneros',x:'La paralización terminó con un acuerdo cuyo costo fiscal se estimó en US$ 820 millones.',r:[
+ ['Paro y gobernabilidad','Gonzalo Cordero','Columna',[11,14],'14 nov',O+'paro-y-gobernabilidad/'],
+ ['Paro de camioneros: el costo de nuestra vulnerabilidad','Carlos Cruz','Columna',[11,16],'16 nov',O+'paro-de-camioneros-el-costo-de-nuestra-vulnerabilidad/'],
+ ['La disciplina fiscal no resiste un paro','Soledad Hormazábal','Columna',[11,25],'25 nov',O+'la-disciplina-fiscal-no-resiste-un-paro/']]},
+{d:[11,27],v:4297,n:'4.297',u:'posts sobre trabajo',t:'El desempleo llega a 10%',s:'Desempleo',x:'La tasa del trimestre agosto-octubre fue la más alta desde 2021.',r:[
+ ['El mercado es cruel','Daniel Matamala','Columna',[11,21],'21 nov',O+'el-mercado-es-cruel/'],
+ ['Todos íbamos a tener pega','Pablo Ortúzar','Columna',[12,12],'12 dic',O+'todos-ibamos-a-tener-pega/'],
+ ['La ilusión o disolución del rebote','Sebastián Izquierdo','Columna',[12,12],'12 dic',O+'la-ilusion-o-disolucion-del-rebote/'],
+ ['Ética de la responsabilidad','Eduardo Guerrero','Columna',[12,19],'19 dic',O+'etica-de-la-responsabilidad/']]},
+{d:[12,5],v:13748,n:'13.748',t:'Salida de Iván Poduje',s:'Poduje',x:'Kast le pidió la renuncia el 4 de diciembre, tras su disputa con la Dirección de Presupuestos.',r:[
+ ['Crisis en Vivienda','Gonzalo Cordero','Columna',[12,5],'5 dic',O+'crisis-en-vivienda/'],
+ ['Un solo jefe','Daniel Matamala','Columna',[12,5],'5 dic',O+'un-solo-jefe/']]},
+{d:[12,13],v:14500,n:'14.500',t:'La final de la Copa Chile',s:'Copa Chile',x:'La U venció por penales a Colo Colo en Rancagua y ganó su séptima Copa Chile.',r:[
+ ['La U evita el doblete de Colo Colo y se corona como campeón de la Copa Chile','El Deportivo','Nota',[12,14],'14 dic',D+'la-u-evita-el-doblete-de-colo-colo-y-se-corona-como-campeon-de-la-copa-chile-en-un-superclasico-lleno-de-polemicas/'],
+ ['La pizarra de la U de Fernando Gago para terminar ganándole la Copa Chile a Colo Colo','El Deportivo','Nota',[12,14],'14 dic',D+'la-pizarra-de-la-u-de-gago-para-terminar-ganandole-la-copa-chile-a-colo-colo/']]},
+{d:[12,16],v:23687,n:'23.687',t:'Estreno de Gran Hermano 3',s:'Gran Hermano 3',x:'La nueva temporada debutó el martes 15 de diciembre en Chilevisión, con 21 participantes.',r:[
+ ['De un influencer a una abogada: conoce a los 21 jugadores de Gran Hermano 3','La Cuarta','Nota',[12,16],'16 dic',Q+'de-un-influencer-a-una-abogada-conoce-a-los-21-jugadores-de-gran-hermano-3/'],
+ ['¿Cómo le fue a Gran Hermano?','La Cuarta','Nota',[12,16],'16 dic',Q+'como-le-fue-a-gran-hermano-el-canal-que-se-impuso-por-amplio-margen-en-rating-tras-estreno-oficial-del-reality-de-chv/']]},
+{d:[12,22],v:8481,n:'8.481',t:'La crisis del río Mapocho',s:'Mapocho',x:'Los derrames de la mina Los Bronces llevaron a decretar Alerta Sanitaria en la Región Metropolitana.',r:[
+ ['El Mapocho también riega lo que comemos','Jaime Mañalich','Columna',[12,15],'15 dic',O+'el-mapocho-tambien-riega-lo-que-comemos/'],
+ ['El río','Óscar Contardo','Columna',[12,26],'26 dic',O+'el-rio/'],
+ ['Toxicity','Max Colodro','Columna',[12,26],'26 dic',O+'toxicity/'],
+ ['Contaminación','Gonzalo Cordero','Columna',[12,26],'26 dic',O+'contaminacion/']]},
+{d:[12,25],v:37600,n:'37,6 mil',t:'Navidad',s:'Navidad',x:'Es la cifra más alta entre los hitos diarios que destaca el informe.',r:[
+ ['El verdadero lujo navideño','Luciana de Araujo Gil','Columna',[12,26],'26 dic',O+'el-verdadero-lujo-navideno/']]},
+{n:'259,2 millones',u:'de vistas en YouTube',t:'El streaming que compite con la TV',x:'Es la suma de seis canales, entre ellos Sin Filtros TV, Somos Fabuloso y Turno.',r:[
+ ['Sedini: la autopsia del poder','Cristóbal Osorio','Columna',[7,22],'22 jul',O+'sedini-la-autopsia-del-poder/'],
+ ['Una polémica nada de fome','Paula Escobar','Columna',[7,25],'25 jul',O+'una-polemica-nada-de-fome/'],
+ ['Comunicación política en tiempos del reel','Cristóbal Osorio','Columna',[8,19],'19 ago',O+'comunicacion-politica-en-tiempos-del-reel/']]},
+{n:'2,6 veces',u:'las búsquedas de “IA” de 2024',t:'La inteligencia artificial está en todo',x:'El dato es de Google Trends en Chile. El informe cuenta además 392 titulares de prensa sobre el tema.',r:[
+ ['Ken, Yoko y la IA','Arturo Cifuentes','Columna',[8,19],'19 ago',O+'ken-yoko-y-la-ia/'],
+ ['El futuro que sí queremos vivir','Eduardo Guerrero','Columna',[8,22],'22 ago',O+'el-futuro-que-si-queremos-vivir/'],
+ ['Estancamiento laboral e inteligencia artificiosa','Felipe Balmaceda','Columna',[12,21],'21 dic',O+'estancamiento-laboral-e-inteligencia-artificiosa/']]}
+];
+/* ---------- FIN DEL CONTENIDO ---------- */
+
+const $=i=>document.getElementById(i),N=T.length,MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],INI='EFMAMJJASOND';
+const doy=([m,d])=>(Date.UTC(2026,m-1,d)-Date.UTC(2026,0,1))/864e5;
+const MAX=Math.max(...T.map(t=>t.v||0));
+let cur=-1,X=()=>0;
+
+function draw(){
+  const svg=$('svg'),w=$('chart').clientWidth,h=$('chart').clientHeight;if(!w||!h)return;
+  const sm=w<640,L=4,R=w-4,low=sm?50:62,base=h-low,top=sm?18:20,dotY=base+(sm?26:34),bw=sm?3:5;
+  X=d=>L+bw/2+(R-L-bw)*d/364;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let o='';
+  for(let m=0;m<12;m++){
+    const a=X(doy([m+1,1])),b=m<11?X(doy([m+2,1])):R;
+    if(m)o+=`<line x1="${a}" x2="${a}" y1="${base}" y2="${base+5}" stroke="var(--soft)"/>`;
+    o+=`<text x="${(a+b)/2}" y="${h-3}" text-anchor="middle">${sm?INI[m]:MES[m].slice(0,3)}</text>`;
+  }
+  const t=T[cur];
+  o+=`<line class="base${t.d?'':' on'}" x1="${L}" x2="${R}" y1="${base}" y2="${base}"/>`;
+  const H=v=>(base-top)*v/MAX;
+  T.forEach((q,i)=>{if(!q.d)return;const hh=H(q.v);o+=`<rect class="bar${i===cur?' on':''}" x="${X(doy(q.d))-bw/2}" y="${base-hh}" width="${bw}" height="${hh}"/>`});
+  /* fechas de las lecturas; las del tema activo van encima y unidas a su peak */
+  const dots=(q,on)=>{const seen={};return q.r.map(r=>{const x=X(doy(r[3])),k=r[3].join(),n=seen[k]=(seen[k]||0)+1;
+    return `<circle class="dot${on?' on':''}" cx="${x}" cy="${dotY+(on?(n-1)*0:0)}" r="${on?(sm?4:5):(sm?2:2.5)}"/>`}).join('')};
+  T.forEach((q,i)=>{if(i!==cur)o+=dots(q,false)});
+  const done=new Set();
+  t.r.forEach(r=>{const x=X(doy(r[3]));if(done.has(x))return;done.add(x);
+    const x0=t.d?X(doy(t.d)):x,m=(base+dotY)/2;
+    o+=`<path class="arc" pathLength="1" d="M${x0},${base+1}C${x0},${m+6} ${x},${m-6} ${x},${dotY}"/>`});
+  o+=dots(t,true);
+  /* rótulos: primero el tema activo, luego los mayores que no choquen */
+  const boxes=[],put=(q,on)=>{
+    const x=X(doy(q.d)),tw=q.s.length*(sm?6.7:7.3)*(on?1.06:1);
+    let a='middle',x1=x-tw/2;if(x1<L){a='start';x1=x-bw/2}else if(x1+tw>R){a='end';x1=x+bw/2-tw}
+    let y=base-H(q.v)-5;
+    if(on){ /* el rótulo activo sube por sobre las barras vecinas */
+      const y0=y;T.forEach(z=>{if(z.d&&z!==q){const zx=X(doy(z.d));if(zx>x1-3&&zx<x1+tw+3&&base-H(z.v)<y0+4)y=Math.min(y,base-H(z.v)-5)}});
+      if(y<y0)o+=`<line x1="${x}" x2="${x}" y1="${y+3}" y2="${y0+5}" stroke="var(--red)"/>`}
+    const b=[x1-4,y-13,x1+tw+4,y+3];
+    if(!on&&(boxes.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1])||T.some(z=>z.d&&z!==q&&X(doy(z.d))>b[0]&&X(doy(z.d))<b[2]&&base-H(z.v)<b[3])))return;
+    boxes.push(b);
+    o+=`<text class="lb${on?' on':''}" x="${a==='start'?x1:a==='end'?x1+tw:x}" y="${y}" text-anchor="${a}">${q.s}</text>`};
+  if(t.d)put(t,true);
+  T.filter(q=>q.d&&q!==t&&q.v>(sm?19000:7000)).sort((a,b)=>b.v-a.v).forEach(q=>put(q,false));
+  svg.innerHTML=o;
+}
+
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));index(false);if(i===cur)return;cur=i;const t=T[i];
+  $('when').textContent=t.d?`Peak en X: ${t.d[1]} de ${MES[t.d[0]-1]}`:'Todo el año';
+  $('ttl').textContent=t.t;
+  $('num').innerHTML=`<b>${t.n}</b> ${t.u||'posts'}`;
+  $('ctx').textContent=t.x;
+  $('reads').innerHTML=t.r.map(r=>`<li><a href="${r[5]}" target="_blank" rel="noopener"><h3>${r[0]}</h3><p><span>${r[1]}</span><span>${r[2]}, ${r[4].toLowerCase()}</span></p></a></li>`).join('');
+  $('reads').scrollTop=$('card').scrollTop=0;
+  $('rg').value=i;$('rg').setAttribute('aria-valuetext',t.t);$('cnt').textContent=`${i+1}/${N}`;
+  $('pv').disabled=!i;$('nx').disabled=i===N-1;
+  document.querySelectorAll('#il button').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  draw();more();stir();
+}
+/* Ondas de puntos: se levantan en el peak del tema activo y luego se aquietan */
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const W={x:0,h:0,s:1,p:0,raf:0};
+const RIB=[['#dc2716',.9,0,.0062],['#013eca',1,2.1,.0048],['#77777c',.72,4.2,.0074]];
+function aim(){const t=T[cur],c=$('chart'),o=c.getBoundingClientRect().left-document.body.getBoundingClientRect().left;
+  return t.d?{x:o+X(doy(t.d)),h:.3+.7*t.v/MAX,s:1}:{x:o+c.clientWidth/2,h:.55,s:4}}
+function waves(){
+  const cv=$('wave'),d=Math.min(2,devicePixelRatio||1),w=document.body.clientWidth,cr=$('chart').getBoundingClientRect(),br=document.body.getBoundingClientRect();
+  const sm=w<640,base=cr.bottom-br.top-(sm?50:62),H=base+4;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(w*d);cv.height=Math.round(H*d);cv.style.height=H+'px'}
+  const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,H);
+  const L=sm?11:15,st=sm?6:7,up=(cr.height-(sm?50:62))*(sm?.95:1),sig=(sm?48:95)*W.s;
+  RIB.forEach(([col,k,ph,fq],n)=>{
+    const q=fq*(sm?1.9:1);
+    for(let l=0;l<L;l++){
+      const u=l/(L-1);g.fillStyle=col;g.globalAlpha=(.2+.5*u)*(sm?.8:.85);const z=1+u*1.1;
+      for(let x=(l%2)*st/2;x<w;x+=st){
+        const e=(x-W.x-(n-1)*sig*.12)/sig,sw=Math.sin(x*q+ph+W.p+u*1.5),sw2=Math.sin(x*q*2.3-ph+W.p*.7+u*2.4);
+        let rr=.1+.2*k+sw*.1+sw2*.05+u*(.1+.1*Math.sin(x*q*.8+ph*2+W.p*.5))+Math.exp(-e*e)*W.h*(.14+.66*u*k);if(rr>.72)rr=.72+.3*(1-Math.exp(-(rr-.72)/.3));const y=base-8-rr*up;
+        if(y<base-2)g.fillRect(x,y,z,z)}}});
+  g.globalAlpha=1}
+function stir(){
+  cancelAnimationFrame(W.raf);const a=aim();
+  if(calm.matches||!W.x){Object.assign(W,a);waves();if(calm.matches)return}
+  const b={...W},t0=performance.now(),D=5000;let last=0;
+  (function step(t){
+    const k=Math.max(0,t-t0),u=1-(1-Math.min(1,k/900))**3,v=1-Math.min(1,k/D);
+    if(k-last>30||k>=D){W.p=b.p+(1-v**2)*2.6;for(const i of ['x','h','s'])W[i]=b[i]+(a[i]-b[i])*u;waves();last=k}
+    if(k<D)W.raf=requestAnimationFrame(step)})(t0)}
+const more=()=>[$('card'),$('reads')].forEach(e=>e.classList.toggle('more',getComputedStyle(e).overflowY==='auto'&&e.scrollHeight-e.clientHeight-e.scrollTop>6));
+const index=o=>{$('idx').hidden=!o;$('ib').setAttribute('aria-expanded',o)};
+
+$('rg').max=N-1;
+$('il').innerHTML=T.map((t,i)=>`<button data-c="${i}"><span>${t.d?t.d[1]+' '+MES[t.d[0]-1].slice(0,3):'Todo el año'}</span>${t.t}</button>`).join('');
+$('il').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.c)};
+$('ib').onclick=()=>index($('idx').hidden);
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
+$('rg').oninput=e=>go(+e.target.value);
+
+/* tocar o arrastrar sobre la línea elige el peak más cercano */
+let drag=false;
+const near=e=>{const x=e.clientX-$('chart').getBoundingClientRect().left;let b=0,m=1e9;T.forEach((t,i)=>{if(!t.d)return;const k=Math.abs(X(doy(t.d))-x);if(k<m){m=k;b=i}});go(b)};
+$('chart').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')drag=true;near(e)});
+addEventListener('pointermove',e=>{if(drag)near(e)});
+addEventListener('pointerup',()=>drag=false);
+
+addEventListener('keydown',e=>{if(e.key==='Escape')index(false);if(e.target.id==='rg')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null,sy=0;
+$('card').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('card').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+go(0);
+[$('card'),$('reads')].forEach(e=>e.addEventListener('scroll',more,{passive:true}));
+new ResizeObserver(()=>{draw();more();cancelAnimationFrame(W.raf);Object.assign(W,aim());waves()}).observe($('player'));
+document.fonts?.ready.then(more);
+}
+</script>
+</body>
+</html>
